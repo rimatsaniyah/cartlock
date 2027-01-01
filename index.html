@@ -8,7 +8,10 @@
 <meta name="theme-color" content="#FFFDF9">
 <meta property="og:title" content="CartLock">
 <meta property="og:description" content="Lock the cart for 5 days. Park temptations, then decide with a clear head.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231E293B'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%23DCEEF8' stroke-width='6'/%3E%3Crect x='14' y='28' width='36' height='27' rx='8' fill='%23F5C242'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%231E293B'/%3E%3Cpath d='M30 40h4l1 8h-6z' fill='%231E293B'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 -13 188 200'%3E%3Cpath d='M34 92C14 62 12 26 24 8c26 8 50 32 58 60z' fill='%23F28C4B'/%3E%3Cpath d='M38 72C27 54 25 34 30 24c15 7 29 22 35 38z' fill='%236B3A26'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M34 92C14 62 12 26 24 8c26 8 50 32 58 60z' fill='%23F28C4B'/%3E%3Cpath d='M38 72C27 54 25 34 30 24c15 7 29 22 35 38z' fill='%236B3A26'/%3E%3C/g%3E%3Cpath d='M100 42c44 0 70 26 74 62 10 5 17 13 17 22-20 4-34 40-91 40S29 130 9 126c0-9 7-17 17-22 4-36 30-62 74-62z' fill='%23F28C4B'/%3E%3Cpath d='M100 166c-57 0-71-36-91-40 24-14 48-16 62-9 13 6 22 2 29-13 7 15 16 19 29 13 14-7 38-5 62 9-20 4-34 40-91 40z' fill='%23FFF4E4'/%3E%3Cellipse cx='44' cy='128' rx='11' ry='6.5' fill='%23F9C3A0'/%3E%3Cellipse cx='156' cy='128' rx='11' ry='6.5' fill='%23F9C3A0'/%3E%3Cpath d='M58 80q9 -7 18 -3M142 80q-9 -7 -18 -3' stroke='%23DD6F2E' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M100 42c-4 8-3 14 0 20 3-6 4-12 0-20z' fill='%23DD6F2E'/%3E%3Cellipse cx='66' cy='104' rx='9' ry='11.5' fill='%233B2A26'/%3E%3Ccircle cx='69' cy='99.5' r='3.4' fill='%23fff'/%3E%3Ccircle cx='63' cy='108' r='1.6' fill='%23fff'/%3E%3Cellipse cx='134' cy='104' rx='9' ry='11.5' fill='%233B2A26'/%3E%3Ccircle cx='137' cy='99.5' r='3.4' fill='%23fff'/%3E%3Ccircle cx='131' cy='108' r='1.6' fill='%23fff'/%3E%3Cpath d='M100 130v6M83 137q9 10 17 0 8 10 17 0' stroke='%233B2A26' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M89 122q11 -6 22 0 2 8-11 11-13-3-11-11z' fill='%233B2A26'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="CartLock">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +29,7 @@
   --shadow:0 1px 2px rgba(94,72,40,.05),0 10px 28px rgba(94,72,40,.07);
   --shadow-lg:0 18px 50px rgba(30,41,59,.22);
   --focus:#2F6FB3;
-  --r:22px;
+  --r:20px;
   --head:"Baloo 2","Plus Jakarta Sans",system-ui,sans-serif;
   --body:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
@@ -46,9 +49,9 @@
 html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 var(--body);font-variant-numeric:tabular-nums;min-height:100dvh;overflow-x:hidden}
 h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
-h1{font-size:clamp(1.9rem,1.4rem + 2.2vw,2.8rem);font-weight:800}
-h2{font-size:1.5rem}
-h3{font-size:1.18rem}
+h1{font-size:clamp(1.6rem,1.35rem + 1.1vw,2.15rem);font-weight:800}
+h2{font-size:1.3rem}
+h3{font-size:1.1rem}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
@@ -67,7 +70,7 @@ h1:focus,h2:focus,main:focus{outline:none}
 .top.stuck{border-color:var(--line)}
 .top-in{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:10px}
 .logo{display:flex;align-items:center;gap:8px;font:800 1.3rem/1 var(--head);color:var(--ink);text-decoration:none;margin-right:auto}
-.logo svg{width:42px;height:42px}
+.logo svg{width:42px;height:42px;border-radius:12px}
 .nav{display:none}
 .nav a{display:block;padding:9px 12px;border-radius:12px;font-size:.9rem;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
 .nav a:hover{color:var(--ink);background:var(--sunk)}
@@ -89,12 +92,12 @@ h1:focus,h2:focus,main:focus{outline:none}
 @media(max-width:359px){.logo span{display:none}}
 /* ---------- Layout ---------- */
 main{max-width:1120px;margin:auto;padding:8px 20px 120px;display:block}
-.view{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.view{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .view.enter{animation:rise .35s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
-.cols{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-.stack{display:grid;gap:22px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+.cols{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.stack{display:grid;gap:18px;align-content:start;grid-template-columns:minmax(0,1fr)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .page-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-top:18px}
@@ -114,43 +117,43 @@ main{max-width:1120px;margin:auto;padding:8px 20px 120px;display:block}
 .ico:hover{background:var(--sunk);color:var(--ink)}
 /* ---------- Hero ---------- */
 .hero{position:relative;background:var(--sky);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate}
-.hero-t{padding:26px 24px 0;display:grid;gap:10px;justify-items:start}
+.hero-t{padding:22px 20px 0;display:grid;gap:8px;justify-items:start}
 .hero-t .hi{font-weight:700;color:var(--sky-ink);overflow-wrap:anywhere}
 .hero-t .msg{max-width:42ch}
 .hero-t .btn{margin-top:6px}
-.hero-art{height:210px;align-self:end;margin-top:4px}
+.hero-art{height:160px;align-self:end;margin-top:4px}
 .hero-art svg{width:100%;height:100%;overflow:visible}
 .sk1{fill:var(--sky-1)}.sk2{fill:var(--sky-2)}.hill{fill:var(--hill)}.cloud{fill:var(--cloud)}.ground{fill:var(--card)}.win{fill:var(--sky)}
 .spark{stroke:var(--yellow-deep);stroke-width:7;stroke-linecap:round;fill:none}
 @media(min-width:768px){
-  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:310px}
-  .hero-t{padding:36px 0 36px 40px;align-content:center;z-index:1}
-  .hero-art{height:310px}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:250px}
+  .hero-t{padding:28px 0 32px 32px;align-content:center;z-index:1}
+  .hero-art{height:250px}
 }
 .foxy{transform-origin:50% 100%;animation:breathe 4.5s ease-in-out infinite}
 @keyframes breathe{50%{transform:scaleY(1.012)}}
 /* ---------- Sample banner ---------- */
-.note{display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--gold-bg);color:var(--gold-ink);border-radius:18px;padding:10px 12px 10px 18px;font-size:.9rem;font-weight:600}
-.note p{flex:1 1 240px}
-.note .btn{background:var(--card);color:var(--ink)}
+.note{display:flex;gap:12px 16px;align-items:center;justify-content:space-between;line-height:1.4;background:var(--gold-bg);color:var(--gold-ink);border-radius:18px;padding:10px 12px 10px 18px;font-size:.9rem;font-weight:600}
+.note p{flex:1;min-width:0}
+.note .btn{flex:none;background:var(--card);color:var(--ink)}
 .note.sky{background:var(--sky);color:var(--sky-ink)}
 /* ---------- Timer ---------- */
 .timer{display:grid;gap:20px;justify-items:center}
-.ring{position:relative;width:212px;height:212px}
+.ring{position:relative;width:176px;height:176px}
 .ring svg{width:100%;height:100%}
 .ring .tr{stroke:var(--sunk)}[data-theme="dark"] .ring .tr{stroke:#33435A}
 .ring .pr{stroke:var(--yellow);transition:stroke-dasharray .5s linear}
 .ring.done .pr{stroke:var(--sage)}
 .ring .tr,.ring .pr{fill:none;stroke-width:15;stroke-linecap:round}
 .ring-in{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center}
-.ring-in b{font:800 2.5rem/1 var(--head)}
-.ring-in .i{width:30px;height:30px;color:var(--gold-ink);margin-bottom:6px}
+.ring-in b{font:800 1.95rem/1 var(--head)}
+.ring-in .i{width:24px;height:24px;color:var(--gold-ink);margin-bottom:6px}
 .ring.done .ring-in .i{color:var(--sage-ink)}
 .ring-in span{font-size:.85rem;color:var(--ink-2);font-weight:600}
 .t-side{display:grid;gap:16px;width:100%;justify-items:center;text-align:center}
 .dhms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:400px}
 .dhms div{text-align:center;background:var(--sunk);border-radius:16px;padding:10px 4px 8px}
-.dhms b{display:block;font:800 1.85rem/1.1 var(--head);font-variant-numeric:tabular-nums}
+.dhms b{display:block;font:800 1.55rem/1.15 var(--head);font-variant-numeric:tabular-nums}
 .dhms span{font-size:.78rem;color:var(--ink-2);font-weight:600}
 .timer .row{justify-content:center}
 @media(min-width:560px){
@@ -159,15 +162,19 @@ main{max-width:1120px;margin:auto;padding:8px 20px 120px;display:block}
 }
 /* ---------- Money ---------- */
 .money{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);height:100%}
-.m{border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.m{border-radius:var(--r);padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
 .m.saved{background:var(--sage-bg);color:var(--sage-ink)}
 .m.lock{background:var(--sky);color:var(--sky-ink)}
+.mgo{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;margin-top:8px;border-radius:999px;background:var(--card);color:var(--ink);font-size:.87rem;font-weight:700;text-decoration:none;border:1.5px solid transparent}
+.mgo:hover{border-color:currentColor}.mgo .i{width:16px;height:16px}
 .m .lab{font-weight:700;font-size:.95rem}
-.m .val{font:800 clamp(1.7rem,1.3rem + 1.4vw,2.3rem)/1.15 var(--head);color:var(--ink);overflow-wrap:anywhere}
-.m svg.art{width:66px;height:66px}
+.m .val{font:800 clamp(1.5rem,1.3rem + .7vw,1.8rem)/1.2 var(--head);color:var(--ink);overflow-wrap:anywhere}
+.m svg.art{width:54px;height:54px}
+@media(min-width:600px) and (max-width:899px){.money{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fill{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
 /* ---------- Day badges ---------- */
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
-.day{width:100%;border:2px solid transparent;background:var(--sunk);border-radius:18px;padding:12px 4px 10px;display:grid;justify-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--ink-2);transition:background .25s,border-color .2s}
+.day{width:100%;height:100%;align-content:center;border:2px solid transparent;background:var(--sunk);border-radius:18px;padding:12px 4px 10px;display:grid;justify-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--ink-2);transition:background .25s,border-color .2s}
 .day .b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink-2);transition:background .3s}
 .day.ok{background:var(--sage-bg);color:var(--sage-ink)}
 .day.ok .b{background:#7CB37B;color:#14261A}
@@ -179,10 +186,10 @@ button.day:not(:disabled):hover{border-color:var(--field)}
 .streak{display:inline-flex;gap:8px;align-items:center;background:var(--peach);color:var(--peach-ink);font-weight:700;border-radius:999px;padding:7px 14px;font-size:.9rem}
 .streak svg{width:20px;height:20px}
 /* ---------- Items ---------- */
-.items{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));list-style:none;margin:0;padding:0}
+.items{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(300px,40%)),1fr));list-style:none;margin:0;padding:0}
 .item{display:flex;flex-direction:column;gap:10px;height:100%;padding:14px 20px 18px}
 .item h3{overflow-wrap:anywhere}
-.price{font:800 1.5rem/1.1 var(--head)}
+.price{font:800 1.3rem/1.15 var(--head)}
 .badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:700;background:var(--gold-bg);color:var(--gold-ink);line-height:1.35}
 .badge .i{width:15px;height:15px}
 .badge.ok{background:var(--sage-bg);color:var(--sage-ink)}
@@ -200,11 +207,12 @@ button.day:not(:disabled):hover{border-color:var(--field)}
 .list .pr{font-weight:800;white-space:nowrap}
 .list .dot{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--sky);color:var(--sky-ink);flex:none}
 .list .dot.g1{background:var(--sage-bg);color:var(--sage-ink)}.list .dot.o1{background:var(--peach);color:var(--peach-ink)}
-.list.wrap li{flex-wrap:wrap}
 .list .acts{display:flex;align-items:center}
 .list.wrap{container-type:inline-size}
-@container(max-width:390px){.list.wrap .acts{width:100%;padding-left:54px;margin-top:-8px;justify-content:space-between}}
-@container(max-width:540px){.list.plan .acts{width:100%;padding-left:54px;margin-top:-4px;justify-content:space-between}}
+.list.wrap li{display:grid;grid-template:"d g p a" auto ". f f f" auto/42px minmax(0,1fr) auto auto;gap:0 12px}
+.list.wrap .dot{grid-area:d}.list.wrap .g{grid-area:g}.list.wrap .pr{grid-area:p}.list.wrap .fl{grid-area:f}.list.wrap .acts{grid-area:a}
+@container(max-width:390px){.list.wrap:not(.plan) li{grid-template:"d g a" auto "d p a" auto ". f f" auto/42px minmax(0,1fr) auto}}
+@container(max-width:540px){.list.plan li{grid-template:"d g p" auto ". f f" auto ". a a" auto/42px minmax(0,1fr) auto}.list.plan .acts{justify-content:space-between;margin-top:6px}}
 .bought b{text-decoration:line-through;text-decoration-thickness:1.5px}
 .empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:30px 20px}
 .empty svg.fx{width:130px;height:130px}
@@ -247,10 +255,11 @@ input[type=range]{width:100%;accent-color:var(--orange-deep);height:36px;margin:
 .sw{appearance:none;width:54px;height:32px;border-radius:99px;background:var(--field);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
 .sw::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:4px;left:4px;transition:transform .2s}
 .sw:checked{background:#3F8A4B}.sw:checked::after{transform:translateX(22px)}
+@media(max-width:520px){#ciSave{flex:1}}
 /* ---------- Review & charts ---------- */
 .review{background:var(--gold-bg);border-radius:28px;padding:24px;display:grid;gap:20px;overflow:hidden}
 .review .case{background:var(--card);border-radius:var(--r);padding:22px;display:grid;gap:14px;animation:rise .35s ease-out}
-.review .case .price{font-size:2.1rem}
+.review .case .price{font-size:1.75rem}
 .review .foxside{display:none}
 .decide{display:grid;gap:12px}
 .decide .btn{min-height:58px}
@@ -264,7 +273,8 @@ input[type=range]{width:100%;accent-color:var(--orange-deep);height:36px;margin:
 .key{width:12px;height:12px;border-radius:4px;display:inline-block;flex:none}
 .track{display:flex;gap:2px;height:22px;border-left:1px solid var(--field)}
 .track.thin{height:16px}
-.pct{display:flex;gap:16px;align-items:center;margin-top:24px;background:var(--sage-bg);color:var(--sage-ink);border-radius:18px;padding:14px 18px;font-weight:600;font-size:.93rem;line-height:1.45}.pct b{font:800 2.3rem/1 var(--head);color:var(--ink)}
+.cmp .bars{margin:0;align-content:space-evenly}
+.pct{display:flex;gap:16px;align-items:center;background:var(--sage-bg);color:var(--sage-ink);border-radius:18px;padding:14px 18px;font-weight:600;font-size:.93rem;line-height:1.45}.pct b{font:800 1.8rem/1 var(--head);color:var(--ink)}
 .track i{display:block;min-width:3px;transition:width .6s cubic-bezier(.2,.8,.2,1);border-radius:0}
 .track i:last-child{border-radius:0 4px 4px 0}
 .track i:focus-visible{outline-offset:1px}
@@ -273,37 +283,60 @@ input[type=range]{width:100%;accent-color:var(--orange-deep);height:36px;margin:
 .legend span{display:inline-flex;gap:7px;align-items:center}
 .tip{position:fixed;z-index:60;background:#1E293B;color:#fff;font-size:.84rem;font-weight:600;border-radius:10px;padding:7px 11px;pointer-events:none;opacity:0;transition:opacity .12s;max-width:240px;border:1px solid #40506A}
 .tip.on{opacity:1}
+/* ---------- After-decision mood ---------- */
+.face{width:30px;height:27px;flex:none}
+.mood{display:inline-flex;align-items:center;gap:7px;min-height:38px;margin-top:6px;border-radius:999px;border:1.5px solid transparent;padding:4px 14px 4px 8px;font-size:.84rem;font-weight:700;line-height:1.25;text-align:left;background:var(--sunk);color:var(--ink)}
+.mood:hover{border-color:currentColor}
+.mood .face{width:27px;height:24px}
+.mood.good{background:var(--sage-bg);color:var(--sage-ink)}.mood.bad{background:var(--peach);color:var(--peach-ink)}
+.mood.none{background:none;border:1.5px dashed var(--field);color:var(--ink-2);padding-left:11px}
+.mn{display:block;margin-top:5px;overflow-wrap:anywhere}
+.mp{background:var(--sunk);border-radius:18px;padding:16px;display:grid;gap:12px;align-content:space-between}
+.mp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mp li{display:grid;justify-items:center;align-content:start;gap:2px;text-align:center;font-size:.82rem;font-weight:600;line-height:1.3}
+.mp .face{width:52px;height:47px}.mp li b{font:800 1.3rem/1.2 var(--head)}
+.mp .zero .face{opacity:.45}.mp .zero{color:var(--ink-2)}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+.faces label{position:relative;cursor:pointer}
+.faces input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.faces span{display:grid;justify-items:center;align-content:start;gap:8px;height:100%;padding:14px 6px 12px;border:2px solid var(--line);border-radius:18px;font-size:.88rem;font-weight:700;text-align:center;line-height:1.25;transition:background .2s,border-color .2s}
+.faces .face{width:70px;height:63px}
+.faces input:checked+span{border-color:var(--yellow-deep);background:var(--gold-bg);color:var(--gold-ink)}
+.faces input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
 /* ---------- Settings ---------- */
-.avs{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:8px}
+.avs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.avs label{flex:0 1 calc((100% - 16px)/3)}
+@media(min-width:600px){.avs label{flex:1 1 0}}
 .avs label{position:relative;cursor:pointer;text-align:center;font-size:.84rem;font-weight:700;line-height:1.3}
 .avs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .avs .a{display:grid;gap:8px;justify-items:center;align-content:start;padding:12px 6px;border-radius:18px;border:2px solid transparent;height:100%}
 .avs small{display:block;font-weight:500;color:var(--ink-2);font-size:.78rem}
-.avs svg{width:78px;height:78px}
+.avs svg{width:68px;height:68px}
 .avs input:checked+.a{border-color:var(--yellow-deep);background:var(--gold-bg)}
 .avs input:focus-visible+.a{outline:3px solid var(--focus);outline-offset:2px}
 .set{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .set:first-of-type{border-top:0}
 .set>div:first-child{min-width:0}
 .set b{display:block}
+.set .btn{flex:none}
 .set .lang button{min-width:52px;padding:0 12px}
 @media(max-width:520px){.set.brk{flex-direction:column;align-items:stretch}.set.brk .btn{width:100%}.set.brk .row{flex-direction:column;align-items:stretch}}
 /* ---------- FAB ---------- */
 .scrim{position:fixed;inset:0;background:rgba(30,41,59,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:29}
 .fab{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:30}
-.fab-b{width:68px;height:68px;border-radius:50%;border:4px solid var(--card);background:var(--yellow);box-shadow:0 8px 24px rgba(122,82,0,.34);padding:0;display:grid;place-items:center;color:#1E293B;transition:transform .25s}
+.fab-b{width:60px;height:60px;border-radius:50%;border:4px solid var(--card);background:var(--yellow);box-shadow:0 8px 24px rgba(122,82,0,.34);padding:0;display:grid;place-items:center;color:#1E293B;transition:transform .25s}
 .fab-b:active{transform:scale(.94)}
 .fab-b>*{grid-area:1/1;transition:opacity .2s,transform .3s}
-.fab-b .fx{width:60px;height:60px;border-radius:50%}
-.fab-b .i{width:30px;height:30px;opacity:0;transform:rotate(-90deg)}
+.fab-b .fx{width:52px;height:52px;border-radius:50%}
+.fab-b .i{width:26px;height:26px;opacity:0;transform:rotate(-90deg)}
 .fab.open .fab-b .fx{opacity:0;transform:rotate(60deg)}
 .fab.open .fab-b .i{opacity:1;transform:none}
-.dial{position:absolute;left:0;bottom:82px;display:grid;gap:10px;justify-items:start;list-style:none;margin:0;padding:0;visibility:hidden;transition:visibility .25s}
+.dial{position:absolute;left:0;bottom:72px;display:grid;gap:10px;justify-items:start;list-style:none;margin:0;padding:0;visibility:hidden;transition:visibility .25s}
 .fab.open .dial{visibility:visible}
 .dial li{opacity:0;transform:translateY(18px) scale(.9);transform-origin:0 100%;transition:opacity .2s,transform .28s cubic-bezier(.2,.9,.3,1.15);transition-delay:calc(var(--n)*22ms)}
 .fab.open .dial li{opacity:1;transform:none;transition-delay:calc((4 - var(--n))*38ms)}
-.dial a{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;border-radius:999px;padding:6px 20px 6px 6px;min-height:54px;white-space:nowrap;box-shadow:0 6px 18px rgba(30,41,59,.18)}
-.dial a>span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--sky-ink)}
+.dial a{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;border-radius:999px;padding:6px 20px 6px 6px;min-height:50px;white-space:nowrap;box-shadow:0 6px 18px rgba(30,41,59,.18)}
+.dial a>span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--sky-ink)}
 .dial a[aria-current]>span{background:var(--yellow);color:#1E293B}
 .fab.open~.scrim,.scrim.on{opacity:1;visibility:visible}
 @media(min-width:768px){.fab,.scrim{display:none}main{padding-bottom:60px}}
@@ -317,7 +350,7 @@ dialog::backdrop{background:rgba(30,41,59,.5);animation:fade .25s}
 .dlg-f{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .dlg-f .btn{flex:1 1 auto;padding-inline:18px}
 #confirm{width:min(430px,calc(100vw - 24px))}
-@media(max-width:600px){#itemDlg{margin-bottom:0;width:100%;max-width:100%;border-radius:26px 26px 0 0}}
+@media(max-width:600px){#itemDlg,#feelDlg{margin-bottom:0;width:100%;max-width:100%;border-radius:26px 26px 0 0}}
 .toasts{position:fixed;left:50%;top:78px;transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(400px,calc(100vw - 32px));pointer-events:none}
 .toast{pointer-events:auto;background:#1E293B;color:#fff;border:1px solid #40506A;border-radius:16px;padding:12px 16px;font-weight:600;font-size:.92rem;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow-lg);animation:rise .25s ease-out}
 .toast .i{color:var(--yellow)}
@@ -333,6 +366,7 @@ dialog::backdrop{background:rgba(30,41,59,.5);animation:fade .25s}
 .tcard .ft{display:flex;gap:8px;align-items:center}
 .tcard .ft .btn{min-height:44px;padding:8px 16px;font-size:.9rem}
 .tcard .ft .sp{margin-right:auto}
+.between h2+.lnk{margin-block:-8px;padding:0}
 .lnk{border:0;background:none;font-weight:700;color:var(--ink-2);min-height:44px;padding:0 6px;font-size:.9rem}
 .lnk:hover{color:var(--ink);text-decoration:underline}
 html.lock{overflow:hidden}
@@ -350,6 +384,7 @@ html.lock{overflow:hidden}
 <div class="fab" id="fab"></div>
 <div class="scrim" id="scrim"></div>
 <dialog id="itemDlg" aria-labelledby="dlgT"></dialog>
+<dialog id="feelDlg" aria-labelledby="flT"></dialog>
 <dialog id="confirm" aria-labelledby="cfT"></dialog>
 <div class="tour" id="tour" hidden></div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
@@ -409,6 +444,7 @@ const TR = {
   start:['Mulai Tantangan','Start Challenge'], pause:['Jeda','Pause'], resume:['Lanjutkan','Resume'], reset:['Ulang','Reset'],
   start_new:['Mulai Tantangan Baru','Start New Challenge'], review_now:['Evaluasi Sekarang','Review Now'],
   saved_lab:['Uang terselamatkan','Money saved'], saved_sub:['dari {n} barang yang dilepas','from {n} released items'], saved_sub1:['dari 1 barang yang dilepas','from 1 released item'],
+  open_vault:['Buka Brankas','Open Vault'], open_lot:['Lihat Parkiran','View Parking Lot'],
   lock_lab:['Terkunci di parkiran','Locked in the lot'], lock_sub:['{n} barang belum diputuskan','{n} items undecided'], lock_sub1:['1 barang belum diputuskan','1 item undecided'],
   ci_t:['Check-in harian','Daily check-in'], streak:['Streak Detektif: {n} hari','Detective Streak: {n} days'], streak1:['Streak Detektif: 1 hari','Detective Streak: 1 day'],
   ci_go:['Isi check-in hari {n}','Check in for day {n}'], ci_allgood:['Check-in hari ini sudah beres.','Today\'s check-in is done.'], ci_wait:['Check-in terbuka setelah tantangan dimulai.','Check-ins open once the challenge starts.'],
@@ -460,6 +496,17 @@ const TR = {
   cmp_e:['Grafik akan muncul setelah kamu memutuskan barang pertama.','Charts appear once you decide on your first item.'],
   vault_t:['Brankas','Saved Vault'], vault_e:['Belum ada barang yang dilepas.','No released items yet.'], plan_t:['Daftar Beli Terencana','Planned Buy List'], plan_e:['Belum ada pembelian terencana.','No planned purchases yet.'],
   undo:['Putuskan ulang','Decide again'], undo_x:['Putuskan ulang {x}','Decide again on {x}'], undone:['{x} kembali ke antrean evaluasi.','{x} is back in the review queue.'], mark_b:['Tandai dibeli','Mark bought'], bought:['Sudah dibeli','Bought'],
+  fl_t:['Perasaan setelah memutuskan','How you feel afterwards'], fl_p:['Beri jarak beberapa hari, lalu jujur: keputusanmu bikin lega atau kepikiran?','Give it a few days, then be honest: does your decision sit well with you?'],
+  fl_go:['Beri review','Add review'], fl_go_x:['Beri review perasaan untuk {x}','Review how you feel about {x}'], fl_edit_x:['{f}. Ubah review untuk {x}','{f}. Edit review for {x}'], fl_next:['Review berikutnya ({n})','Next review ({n})'], fl_all:['Semua sudah direview','All reviewed'],
+  fl_q_r:['Kamu tidak jadi membeli ini. Bagaimana rasanya sekarang?','You didn\'t buy this. How do you feel now?'], fl_q_b:['Kamu sudah membeli ini. Bagaimana rasanya sekarang?','You bought this. How do you feel now?'],
+  fl_r_good:['Merasa beruntung','Feeling lucky'], fl_r_mid:['Biasa saja','Neutral'], fl_r_bad:['Menyesal','Regretful'],
+  fl_b_good:['Puas','Satisfied'], fl_b_mid:['Biasa saja','Neutral'], fl_b_bad:['Sedih','Sad'],
+  fl_note:['Kenapa begitu? (opsional)','Why is that? (optional)'], fl_note_ph:['Misalnya: ternyata jarang dipakai','For example: I hardly ever use it'], fl_need:['Pilih perasaanmu dulu.','Choose how you feel first.'],
+  fl_save:['Simpan Review','Save Review'], fl_del:['Hapus review','Remove review'], fl_ok:['Review disimpan.','Review saved.'], fl_deleted:['Review dihapus.','Review removed.'],
+  fl_h_r:['Tidak jadi beli','Didn\'t buy'], fl_h_b:['Dibeli','Bought'],
+  fl_s_r:['{a} dari {n} review merasa beruntung tidak membeli.','{a} of {n} reviews feel lucky they didn\'t buy.'], fl_s_b:['{a} dari {n} review puas dengan pembeliannya.','{a} of {n} reviews are satisfied with the purchase.'],
+  fl_e_r:['Belum ada review untuk barang yang dilepas.','No reviews for released items yet.'], fl_e_b:['Tandai barang sebagai dibeli, lalu beri review setelah dipakai.','Mark an item as bought, then review it once you\'ve used it.'],
+  bought_ok:['Dicatat sebagai dibeli. Beri review setelah kamu memakainya.','Marked as bought. Add a review once you\'ve used it.'],
   s_h:['Setelan & Profil','Settings & Profile'],
   s_prof:['Profil detektif','Detective profile'], s_alias:['Nama alias detektif','Detective alias'], s_av:['Pilih avatar rubah','Choose a fox avatar'],
   a_deer:['Rubah Deerstalker','Deerstalker Fox'], a_deer2:['Detektif klasik','Classic detective'], a_glass:['Rubah Kacamata','Smart Glasses Fox'], a_glass2:['Si analitis','Analytical sleuth'], a_coat:['Rubah Jas Hujan','Trench Coat Fox'], a_coat2:['Penyelidik hari hujan','Rainy-day investigator'], a_mag:['Rubah Kaca Pembesar','Magnifier Fox'], a_mag2:['Pencari petunjuk','Clue finder'], a_lock:['Rubah Penjaga Gembok','Padlock Guardian Fox'], a_lock2:['Penjaga brankas','Vault keeper'],
@@ -492,6 +539,7 @@ const TR = {
   x_lamp:['Lampu tidur proyektor','Projector night lamp'], x_lamp_n:['Scroll jam 1 pagi.','Scrolling at 1 a.m.'],
   x_ear:['Earbuds edisi terbatas','Limited-edition earbuds'], x_ear_n:['Diskon tinggal 20 menit, katanya.','Only 20 minutes left, they said.'],
   x_jkt:['Jaket denim','Denim jacket'], x_mug:['Set mug estetik','Aesthetic mug set'], x_bag:['Tas ransel kerja','Work backpack'],
+  x_tum:['Tumbler viral','Viral tumbler'], x_tum_f:['Bocor, dan akhirnya jarang dipakai.','It leaks, so I hardly use it.'], x_lamp_f:['Lampu kamar yang lama ternyata sudah cukup.','My old bedroom lamp turned out to be enough.'],
   x_c1:['Notifikasi promo saya matikan. Lebih tenang.','Muted promo notifications. Much calmer.'], x_c2:['Sempat buka karena voucher, tapi langsung ditutup.','Opened it for a voucher, then closed it right away.']
 };
 const L = () => S.settings.lang === 'en' ? 1 : 0;
@@ -541,7 +589,8 @@ function head({ hat = 0, glasses = 0, hood = 0, left = 'open', right = 'open', m
   ${hat ? '' : `<path d="M58 80q9 -7 18 -3M142 80q-9 -7 -18 -3" stroke="${C.furD}" stroke-width="5" fill="none" stroke-linecap="round"/>`}
   ${hat ? '' : `<path d="M100 42c-4 8-3 14 0 20 3-6 4-12 0-20z" fill="${C.furD}"/>`}
   ${eye(66, left)}${eye(134, right)}
-  ${mouth === 'open' ? '<path d="M84 136q16 6 32 0c0 14-6 20-16 20s-16-6-16-20z" fill="#7A2E22"/><path d="M91 151q9 -7 18 0-3 5-9 5t-9-5z" fill="#F0857A"/>' : '<path d="M100 130v6M83 137q9 10 17 0 8 10 17 0" stroke="#3B2A26" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
+  ${mouth === 'open' ? '<path d="M84 136q16 6 32 0c0 14-6 20-16 20s-16-6-16-20z" fill="#7A2E22"/><path d="M91 151q9 -7 18 0-3 5-9 5t-9-5z" fill="#F0857A"/>' : mouth === 'sad' ? '<path d="M84 148q16 -14 32 0" stroke="#3B2A26" stroke-width="4.5" fill="none" stroke-linecap="round"/>' : mouth === 'flat' ? '<path d="M86 143h28" stroke="#3B2A26" stroke-width="4.5" stroke-linecap="round"/>' : '<path d="M100 130v6M83 137q9 10 17 0 8 10 17 0" stroke="#3B2A26" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
+  ${mouth === 'sad' ? '<path d="M42 84q12 2 22 -8M158 84q-12 2 -22 -8" stroke="#3B2A26" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M52 118q-7 11 0 15 7-4 0-15z" fill="#4A90D9"/>' : ''}
   <path d="M89 122q11 -6 22 0 2 8-11 11-13-3-11-11z" fill="#3B2A26"/>
   ${glasses ? '<g fill="#DCEEF8" fill-opacity=".45" stroke="#1E293B" stroke-width="6"><circle cx="66" cy="104" r="23"/><circle cx="134" cy="104" r="23"/></g><path d="M89 102q11 -8 22 0M43 100l-16 -5M157 100l16 -5" stroke="#1E293B" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M52 98q4 -8 11 -9M120 98q4 -8 11 -9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>' : ''}
   ${hat ? `<path d="M46 72C42 32 68 10 100 10s58 22 54 62c-30-12-78-12-108 0z" fill="${C.hat}"/><path d="M100 10v52M72 17c-9 14-12 30-12 49M128 17c9 14 12 30 12 49" stroke="${C.hatD}" stroke-width="3" fill="none"/><path d="M47 52q53 -18 106 0" stroke="${C.hatD}" stroke-width="3" fill="none"/>
@@ -562,6 +611,10 @@ function avatar(id, cls = 'fx') {
   }[id];
   return `<svg class="${cls}" viewBox="0 0 200 200" style="border-radius:50%;overflow:hidden" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="${bg}"/>${inner}</svg>`;
 }
+/* Mood faces for the after-decision review */
+const face = k => `<svg class="face" viewBox="0 0 200 180" aria-hidden="true">${head({ good: { left: 'wink', right: 'wink', mouth: 'open' }, mid: { mouth: 'flat' }, bad: { mouth: 'sad' } }[k])}</svg>`;
+/* App icon: Detective Fox with magnifier, on a 200 x 200 tile. icons/ is exported from this; the favicon is the bare fox head so it stays readable at 16px. */
+const appIcon = `<rect width="200" height="200" fill="#A9D5F1"/><path d="M28 200c4-30 24-46 72-46s68 16 72 46z" fill="${C.coat}"/><path d="M62 156l38 36 38-36 16 14-34 30H80l-34-30z" fill="${C.coatD}"/><path d="M90 168h20l-4 10 5 22H89l5-22z" fill="${C.paw}"/><g transform="translate(19 20) scale(.81)">${head({ hat: 1, mag: 1, right: 'wink' })}</g>`;
 /* Full-body Detective Fox on a 320 x 360 grid */
 function fox(pose) {
   const happy = pose === 'lock';
@@ -600,6 +653,7 @@ const doneArt = '<svg viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy=
 const KEY = 'cartlock:v1', SCHEMA = 1, DAY = 864e5, TOTAL = 5 * DAY;
 const PLAT = { shopee:'Shopee', tokopedia:'Tokopedia', tiktok:'TikTok Shop', lazada:'Lazada', offline:0, other:0 };
 const TRIG = ['flash', 'bored', 'promo', 'social', 'need'];
+const FEEL = ['good', 'mid', 'bad'], NOFEEL = { feel: '', feelNote: '', sampleFeel: '' };
 const ROUTES = ['dashboard', 'parking', 'checkin', 'vault', 'settings'];
 const ALIAS = 'Detektif Rubah';
 const platName = p => PLAT[p] || t('p_' + p);
@@ -618,13 +672,15 @@ function sampleState(base) {
   const s = blank(), now = Date.now();
   s.profile = base.profile; s.settings = base.settings; s.sample = true;
   s.challenge = { round: 2, status: 'running', elapsed: 0, since: now - 2 * DAY - 5.4 * 36e5 };
-  const it = (k, price, platform, trigger, status, round, ago, note) => ({ id: uid(), sampleKey: k, sampleNote: note || '', name: '', note: '', link: '', price, platform, trigger, status, round, createdAt: now - ago * DAY, decidedAt: status === 'locked' ? null : now - 2.6 * DAY, bought: false, demo: false });
+  const it = (k, price, platform, trigger, status, round, ago, note) => ({ id: uid(), sampleKey: k, sampleNote: note || '', name: '', note: '', link: '', price, platform, trigger, status, round, createdAt: now - ago * DAY, decidedAt: status === 'locked' ? null : now - 2.6 * DAY, bought: false, demo: false, feel: '', feelNote: '', sampleFeel: '' });
   s.items = [
     it('x_ear', 489000, 'tiktok', 'flash', 'locked', 2, .2, 'x_ear_n'), it('x_kb', 875000, 'tokopedia', 'social', 'locked', 2, .9, 'x_kb_n'),
     it('x_shoe', 640000, 'offline', 'need', 'locked', 2, 1.3, 'x_shoe_n'), it('x_lip', 79000, 'shopee', 'promo', 'locked', 2, 2, 'x_lip_n'),
     it('x_jkt', 329000, 'shopee', 'flash', 'released', 1, 7), it('x_lamp', 145000, 'tiktok', 'bored', 'released', 1, 6.5, 'x_lamp_n'),
-    it('x_mug', 118000, 'tokopedia', 'social', 'released', 1, 6), it('x_bag', 275000, 'tokopedia', 'need', 'planned', 1, 6)
+    it('x_mug', 118000, 'tokopedia', 'social', 'released', 1, 6), it('x_bag', 275000, 'tokopedia', 'need', 'planned', 1, 6), it('x_tum', 185000, 'tiktok', 'social', 'planned', 1, 6.2)
   ];
+  const mood = (k, o) => Object.assign(s.items.find(i => i.sampleKey === k), o);
+  mood('x_jkt', { feel: 'good' }); mood('x_lamp', { feel: 'good', sampleFeel: 'x_lamp_f' }); mood('x_tum', { bought: true, feel: 'bad', sampleFeel: 'x_tum_f' });
   s.checkins = { 1: { avoided: true, level: 3, note: '', sampleNote: 'x_c1', at: now - 2 * DAY }, 2: { avoided: false, level: 4, note: '', sampleNote: 'x_c2', at: now - DAY } };
   return s;
 }
@@ -648,7 +704,8 @@ function normalize(r) {
     let id = str(x.id, 40).replace(/[^\w-]/g, ''); if (!id || ids.has(id)) id = uid(); ids.add(id);
     const status = ['released', 'planned'].includes(x.status) ? x.status : 'locked';
     o.items.push({ id, sampleKey, sampleNote: own(x.sampleNote), name, price: Math.min(price, 999999999999), platform: x.platform in PLAT ? x.platform : 'other', trigger: TRIG.includes(x.trigger) ? x.trigger : 'bored',
-      note: str(x.note, 300), link: safeUrl(str(x.link, 600)) || '', status, round: Math.max(1, Math.floor(n0(x.round, 1))), createdAt: n0(x.createdAt, Date.now()), decidedAt: status === 'locked' ? null : n0(x.decidedAt, Date.now()), bought: status === 'planned' && x.bought === true, demo: x.demo === true });
+      note: str(x.note, 300), link: safeUrl(str(x.link, 600)) || '', status, round: Math.max(1, Math.floor(n0(x.round, 1))), createdAt: n0(x.createdAt, Date.now()), decidedAt: status === 'locked' ? null : n0(x.decidedAt, Date.now()), bought: status === 'planned' && x.bought === true, demo: x.demo === true,
+      feel: status !== 'locked' && FEEL.includes(x.feel) ? x.feel : '', feelNote: str(x.feelNote, 300), sampleFeel: own(x.sampleFeel) });
   });
   o.sample = r.sample === true;
   if (r.demo && obj(r.demo).challenge) o.demo = { challenge: ch(r.demo.challenge) };
@@ -679,6 +736,10 @@ const ready = () => S.items.filter(isReady).sort((a, b) => a.createdAt - b.creat
 const locked = () => S.items.filter(i => i.status === 'locked' && !isReady(i)).sort((a, b) => b.createdAt - a.createdAt);
 const sum = a => a.reduce((n, i) => n + i.price, 0);
 const nameOf = i => i.sampleKey ? t(i.sampleKey) : i.name;
+const feelNoteOf = i => i.sampleFeel ? t(i.sampleFeel) : i.feelNote;
+/* Released items can be reviewed at once; planned ones only after they are bought. */
+const canFeel = i => i.status === 'released' || (i.status === 'planned' && i.bought);
+const feelKey = (i, f = i.feel) => t(`fl_${i.status === 'released' ? 'r' : 'b'}_${f}`);
 const noteOf = i => i.sampleNote ? t(i.sampleNote) : i.note;
 /* Consecutive logged days up to today; today not being logged yet doesn't break the streak. */
 function streak() { let d = today(), n = 0; if (!d) return 0; if (!S.checkins[d]) d--; while (d > 0 && S.checkins[d]) { n++; d--; } return n; }
@@ -724,12 +785,12 @@ const V = {
     <div class="cols dash">
       <section class="card timer" aria-label="${t('timer_t')}"><div class="ring ${st === 'done' ? 'done' : ''}" id="ring">${ringSvg()}<div class="ring-in">${ic(st === 'done' ? 'check' : 'parking')}<b>${st === 'idle' ? '5' : t('day_n', { n: today() })}</b><span>${st === 'idle' ? t('days').toLowerCase() : st === 'done' ? t('st_done') : st === 'paused' ? t('st_paused') : t('of5')}</span></div></div>
         <div class="t-side"><h2>${t('timer_t')}</h2><div class="dhms" role="timer" aria-live="off">${[['d', 'days'], ['h', 'hours'], ['m', 'mins'], ['s', 'secs']].map(([k, l]) => `<div><b data-t="${k}"></b><span>${t(l)}</span></div>`).join('')}</div><p class="muted small">${info}</p><div class="row">${acts}</div></div></section>
-      <div class="money"><section class="m saved" id="savedCard"><div><p class="lab">${t('saved_lab')}</p><p class="val">${rp(sum(sv))}</p><p class="small">${tn('saved_sub', sv.length)}</p></div>${vaultArt}</section>
-        <section class="m lock"><div><p class="lab">${t('lock_lab')}</p><p class="val">${rp(sum(lk))}</p><p class="small">${tn('lock_sub', lk.length)}</p></div>${padArt}</section></div>
+      <div class="money"><section class="m saved" id="savedCard"><div><p class="lab">${t('saved_lab')}</p><p class="val">${rp(sum(sv))}</p><p class="small">${tn('saved_sub', sv.length)}</p><a class="mgo" href="#vault" id="toVault">${t('open_vault')}${ic('arrow')}</a></div>${vaultArt}</section>
+        <section class="m lock"><div><p class="lab">${t('lock_lab')}</p><p class="val">${rp(sum(lk))}</p><p class="small">${tn('lock_sub', lk.length)}</p><a class="mgo" href="#parking" id="toLot">${t('open_lot')}${ic('arrow')}</a></div>${padArt}</section></div>
     </div>
     ${st === 'idle' ? `<section class="card"><h2 style="margin-bottom:16px">${t('how_t')}</h2><ol class="how">${[[cartArt, 1], [`<svg viewBox="0 0 66 66" aria-hidden="true">${lockArt(33, 28, .97)}</svg>`, 2], [doneArt, 3]].map(([a, n]) => `<li>${a}<div><h3>${t('how' + n)}</h3><p class="muted small">${t('how' + n + 'b')}</p></div></li>`).join('')}</ol></section>` : ''}
     <div class="cols half">
-      <section class="card stack" style="gap:16px"><div class="between"><h2>${t('ci_t')}</h2>${streak() ? streakTag() : ''}</div>${dayBadges(0)}${ci}</section>
+      <section class="card fill"><div class="between"><h2>${t('ci_t')}</h2>${streak() ? streakTag() : ''}</div>${dayBadges(0)}${ci}</section>
       <section class="card"><div class="between"><h2>${t('recent_t')}</h2>${rec.length ? `<a class="lnk" style="display:inline-flex;align-items:center" href="#parking">${t('see_all')}</a>` : ''}</div>${rec.length ? `<ul class="list">${rec.map(i => `<li><span class="dot">${ic(i.trigger)}</span><div class="g"><b>${esc(nameOf(i))}</b><span class="muted small">${platName(i.platform)}, ${t('tr_' + i.trigger)}</span></div><span class="pr">${rp(i.price)}</span></li>`).join('')}</ul>` : `<p class="muted" style="margin-top:10px">${t('e_park_b')}</p>`}</section>
     </div>`;
   },
@@ -762,25 +823,25 @@ const V = {
     let top;
     if (rd.length) { const i = rd[0];
       top = `<section class="review" aria-label="${t('v_h')}"><div class="stack" style="gap:16px"><div class="between"><h2>${t('rv_n', { i: nDone + 1, n })}</h2></div><div class="prog" aria-hidden="true">${n <= 20 ? Array.from({ length: n }, (_, k) => `<i class="${k < nDone ? 'on' : ''}"></i>`).join('') : ''}</div>
-      <div class="case"><div class="row"><span class="badge ok">${ic('check')}${t('b_ready')}</span></div><h3 style="font-size:1.5rem;overflow-wrap:anywhere">${esc(nameOf(i))}</h3><p class="price">${rp(i.price)}</p>${tags(i)}${noteLink(i)}</div>
+      <div class="case"><div class="row"><span class="badge ok">${ic('check')}${t('b_ready')}</span></div><h3 style="font-size:1.25rem;overflow-wrap:anywhere">${esc(nameOf(i))}</h3><p class="price">${rp(i.price)}</p>${tags(i)}${noteLink(i)}</div>
       <p><b>${t('rv_q')}</b></p><div class="decide">${btn('release', 'g', 'vault', t('rv_rel'), `data-id="${i.id}" id="dRel"`)}${btn('plan', 'o', 'need', t('rv_need'), `data-id="${i.id}" id="dPlan"`)}</div></div><div class="foxside"><svg viewBox="0 0 320 352" aria-hidden="true">${fox('mag')}</svg></div></section>`;
     } else if (st === 'done') top = `<section class="card empty">${avatar('lock')}<h2>${t('rv_done_t')}</h2><p>${t('rv_done_b', { p: rp(sum(sv)) })}</p>${btn('start', 'y', 'play', t('start_new'), 'id="go"')}</section>`;
     else top = `<section class="card empty">${avatar('mag')}<h2>${t('rv_lock_t')}</h2><p id="rvLeft">${st === 'idle' ? t('rv_lock_i') : st === 'paused' ? t('rv_lock_p') : t('rv_lock_b', { t: leftText() })}</p><div class="row" style="justify-content:center">${st === 'idle' ? btn('start', 'y', 'play', t('start'), 'id="go"') : st === 'paused' ? btn('resume', 'y', 'play', t('resume'), 'id="go"') : ''}${lk.length ? btn('demoOn', 'o', 'ff', t('rv_demo'), 'id="demoTry"') : ''}</div></section>`;
-    return `${demoNote()}<div class="page-h"><div><h1 tabindex="-1">${t('v_h')}</h1><p>${t('v_p')}</p></div></div>${top}${charts(sv, pl)}
-    <div class="cols half"><section class="card"><div class="between"><h2>${t('vault_t')}</h2><b>${rp(sum(sv))}</b></div>${sv.length ? `<ul class="list wrap">${sv.map(decided).join('')}</ul>` : `<p class="muted" style="margin-top:8px">${t('vault_e')}</p>`}</section>
-    <section class="card"><div class="between"><h2>${t('plan_t')}</h2><b>${rp(sum(pl))}</b></div>${pl.length ? `<ul class="list wrap plan">${pl.map(decided).join('')}</ul>` : `<p class="muted" style="margin-top:8px">${t('plan_e')}</p>`}</section></div>`;
+    return `${demoNote()}<div class="page-h"><div><h1 tabindex="-1">${t('v_h')}</h1><p>${t('v_p')}</p></div></div>${top}${charts(sv, pl)}${moods()}
+    <div class="cols half"><section class="card"><div class="between" style="flex-wrap:nowrap"><h2>${t('vault_t')}</h2><b>${rp(sum(sv))}</b></div>${sv.length ? `<ul class="list wrap">${sv.map(decided).join('')}</ul>` : `<p class="muted" style="margin-top:8px">${t('vault_e')}</p>`}</section>
+    <section class="card"><div class="between" style="flex-wrap:nowrap"><h2>${t('plan_t')}</h2><b>${rp(sum(pl))}</b></div>${pl.length ? `<ul class="list wrap plan">${pl.map(decided).join('')}</ul>` : `<p class="muted" style="margin-top:8px">${t('plan_e')}</p>`}</section></div>`;
   },
   settings() {
     const s = S.settings, sw = (id, act, on, lab) => `<input type="checkbox" role="switch" class="sw" id="${id}" data-chg="${act}" ${on ? 'checked' : ''} aria-label="${lab}">`;
     return `<div class="page-h"><h1 tabindex="-1">${t('s_h')}</h1></div>
     <section class="card stack"><h2>${t('s_prof')}</h2><div class="f" style="max-width:420px"><label for="alias">${t('s_alias')}</label><input class="in" id="alias" maxlength="30" autocomplete="nickname" value="${esc(S.profile.alias)}" placeholder="${ALIAS}"></div>
       <fieldset class="f"><legend>${t('s_av')}</legend><div class="avs">${AV.map(a => `<label><input type="radio" name="avatar" id="av-${a}" value="${a}" data-chg="avatar" ${S.profile.avatar === a ? 'checked' : ''}><span class="a">${avatar(a)}<span>${t('a_' + a)}<small>${t('a_' + a + '2')}</small></span></span></label>`).join('')}</div></fieldset></section>
-    <div class="cols half"><div class="stack">
+    <div class="cols half">
       <section class="card"><h2>${t('s_app')}</h2><div class="set"><div><b>${t('lang_label')}</b><p class="muted small">${t('s_lang_b')}</p></div>${langSw('s')}</div><div class="set"><div><b>${t('s_dark')}</b><p class="muted small">${t('s_dark_b')}</p></div>${sw('darkSw', 'theme', s.theme === 'dark', t('s_dark'))}</div>
       <div class="set brk"><div><b>${t('s_tour')}</b><p class="muted small">${t('s_tour_b')}</p></div>${btn('tour', 'o sm', 'play', t('s_tour_go'), 'id="tourGo"')}</div></section>
-      <section class="card"><h2>${t('s_demo_t')}</h2><div class="set"><div><b>${t('s_ff')}</b><p class="muted small">${t('s_ff_b')}</p></div>${sw('demoSw', 'demo', !!S.demo, t('s_ff'))}</div><div class="set brk"><div><b>${t('s_load')}</b><p class="muted small">${t('s_load_b')}</p></div>${btn('loadDemo', 'o sm', '', t('s_load_go'), 'id="loadDemo"')}</div></section></div>
-    <div class="stack"><section class="card"><h2>${t('s_data')}</h2><p class="muted small" style="margin:6px 0 16px">${t('s_data_b')}</p><div class="stack" style="gap:10px">${btn('export', 'y', 'down', t('s_exp'), 'id="exp"')}${btn('import', 'o', 'up', t('s_imp'), 'id="imp"')}</div></section>
-      <section class="card"><h2>${t('s_reset_t')}</h2><div class="set brk"><div><b>${t('s_reset')}</b><p class="muted small">${t('s_reset_b')}</p></div>${btn('reset', 'q sm', 'reset', t('reset'), `id="rs" ${S.challenge.status === 'idle' ? 'disabled' : ''}`)}</div><div class="set brk"><div><b>${t('s_clear')}</b><p class="muted small">${t('s_clear_b')}</p></div>${btn('clear', 'p sm', 'trash', t('del'), `id="clr" aria-label="${t('s_clear')}"`)}</div></section></div></div>
+      <section class="card"><h2>${t('s_data')}</h2><p class="muted small" style="margin:6px 0 16px">${t('s_data_b')}</p><div class="stack" style="gap:10px">${btn('export', 'y', 'down', t('s_exp'), 'id="exp"')}${btn('import', 'o', 'up', t('s_imp'), 'id="imp"')}</div></section>
+      <section class="card"><h2>${t('s_demo_t')}</h2><div class="set"><div><b>${t('s_ff')}</b><p class="muted small">${t('s_ff_b')}</p></div>${sw('demoSw', 'demo', !!S.demo, t('s_ff'))}</div><div class="set brk"><div><b>${t('s_load')}</b><p class="muted small">${t('s_load_b')}</p></div>${btn('loadDemo', 'o sm', '', t('s_load_go'), 'id="loadDemo"')}</div></section>
+      <section class="card"><h2>${t('s_reset_t')}</h2><div class="set brk"><div><b>${t('s_reset')}</b><p class="muted small">${t('s_reset_b')}</p></div>${btn('reset', 'q sm', 'reset', t('reset'), `id="rs" ${S.challenge.status === 'idle' ? 'disabled' : ''}`)}</div><div class="set brk"><div><b>${t('s_clear')}</b><p class="muted small">${t('s_clear_b')}</p></div>${btn('clear', 'p sm', 'trash', t('del'), `id="clr" aria-label="${t('s_clear')}"`)}</div></section></div>
     <p class="muted small" style="text-align:center">${t('footer')}</p>`;
   }
 };
@@ -790,14 +851,38 @@ function lockText(i) { const s = S.challenge.status; return isReady(i) ? t('b_re
 function itemCard(i) { const r = isReady(i), x = esc(nameOf(i));
   return `<li><article class="card item"><div class="hd"><span class="badge ${r ? 'ok' : ''}">${ic(r ? 'check' : 'parking')}<span ${!r && i.round === S.challenge.round && S.challenge.status === 'running' ? 'data-left' : ''}>${lockText(i)}</span></span>${r ? '' : `<div><button class="ico" data-act="edit" data-id="${i.id}" id="e-${i.id}" aria-label="${t('edit_x', { x })}" title="${t('edit')}">${ic('edit')}</button><button class="ico" data-act="del" data-id="${i.id}" id="x-${i.id}" aria-label="${t('del_x', { x })}" title="${t('del')}">${ic('trash')}</button></div>`}</div><h3>${x}</h3><p class="price">${rp(i.price)}</p>${tags(i)}${noteLink(i)}</article></li>`; }
 function decided(i) { const r = i.status === 'released', x = esc(nameOf(i)), bl = t(i.bought ? 'bought' : 'mark_b');
-  return `<li class="${i.bought ? 'bought' : ''}"><span class="dot ${r ? 'g1' : 'o1'}">${ic(r ? 'vault' : 'need')}</span><div class="g"><b>${x}</b><span class="muted small">${t('tr_' + i.trigger)}, ${fdate(i.decidedAt)}</span></div><span class="pr">${rp(i.price)}</span><div class="acts">${r ? '<span></span>' : `<button class="btn q sm" style="padding-inline:12px" data-act="bought" data-id="${i.id}" id="b-${i.id}" aria-pressed="${i.bought}" aria-label="${bl}: ${x}">${i.bought ? ic('check') : ''}${bl}</button>`}<span style="display:flex"><button class="ico" data-act="undo" data-id="${i.id}" id="u-${i.id}" aria-label="${t('undo_x', { x })}" title="${t('undo')}">${ic('undo')}</button><button class="ico" data-act="del" data-id="${i.id}" id="x-${i.id}" aria-label="${t('del_x', { x })}" title="${t('del')}">${ic('trash')}</button></span></div></li>`; }
+  return `<li class="${i.bought ? 'bought' : ''}"><span class="dot ${r ? 'g1' : 'o1'}">${ic(r ? 'vault' : 'need')}</span><div class="g"><b>${x}</b><span class="muted small">${t('tr_' + i.trigger)}, ${fdate(i.decidedAt)}</span></div><span class="pr">${rp(i.price)}</span>${canFeel(i) ? `<div class="fl">${feelChip(i, x)}</div>` : ''}<div class="acts">${r ? '<span></span>' : `<button class="btn q sm" style="padding-inline:12px" data-act="bought" data-id="${i.id}" id="b-${i.id}" aria-pressed="${i.bought}" aria-label="${bl}: ${x}">${i.bought ? ic('check') : ''}${bl}</button>`}<span style="display:flex"><button class="ico" data-act="undo" data-id="${i.id}" id="u-${i.id}" aria-label="${t('undo_x', { x })}" title="${t('undo')}">${ic('undo')}</button><button class="ico" data-act="del" data-id="${i.id}" id="x-${i.id}" aria-label="${t('del_x', { x })}" title="${t('del')}">${ic('trash')}</button></span></div></li>`; }
+function feelChip(i, x) { const n = feelNoteOf(i);
+  return `<button type="button" class="mood ${i.feel || 'none'}" data-act="feel" data-id="${i.id}" id="f-${i.id}" aria-label="${i.feel ? t('fl_edit_x', { f: feelKey(i), x }) : t('fl_go_x', { x })}">${i.feel ? face(i.feel) + feelKey(i) : ic('plus') + t('fl_go')}</button>${i.feel && n ? `<span class="muted small mn">${esc(n)}</span>` : ''}`; }
+const toFeel = () => S.items.filter(i => canFeel(i) && !i.feel).sort((a, b) => a.decidedAt - b.decidedAt);
+function moods() {
+  const el = S.items.filter(canFeel); if (!el.length) return '';
+  const todo = toFeel().length, panel = (k, list) => { const n = list.length, c = f => list.filter(i => i.feel === f).length;
+    return `<div class="mp"><h3>${t('fl_h_' + k)}</h3><ul>${FEEL.map(f => `<li class="${c(f) ? '' : 'zero'}">${face(f)}<b>${c(f)}</b><span>${t(`fl_${k}_${f}`)}</span></li>`).join('')}</ul><p class="small muted">${n ? t('fl_s_' + k, { a: c('good'), n }) : t('fl_e_' + k)}</p></div>`; };
+  const done = el.filter(i => i.feel);
+  return `<section class="card stack" style="gap:14px"><div class="between"><div style="flex:1 1 260px"><h2>${t('fl_t')}</h2><p class="muted small" style="margin-top:4px">${t('fl_p')}</p></div>${todo ? btn('feelNext', 'y sm', 'edit', t('fl_next', { n: todo }), 'id="feelNext"') : `<span class="badge ok">${ic('check')}${t('fl_all')}</span>`}</div><div class="two">${panel('r', done.filter(i => i.status === 'released'))}${panel('b', done.filter(i => i.status === 'planned'))}</div></section>`;
+}
+function openFeel(id) {
+  const i = S.items.find(x => x.id === id); if (!i || !canFeel(i)) return;
+  $('feelDlg').innerHTML = `<form class="dlg" id="feelForm" novalidate data-id="${i.id}"><div class="dlg-h"><h2 id="flT" style="overflow-wrap:anywhere">${esc(nameOf(i))}</h2><button type="button" class="ico" data-act="closeFeel" aria-label="${t('close')}">${ic('x')}</button></div>
+  <fieldset><legend class="lbl">${t(i.status === 'released' ? 'fl_q_r' : 'fl_q_b')}</legend><div class="faces">${FEEL.map(f => `<label><input type="radio" name="feel" value="${f}" id="fl-${f}" ${i.feel === f ? 'checked' : ''}><span>${face(f)}${feelKey(i, f)}</span></label>`).join('')}</div><p class="err" id="flErr" role="alert"></p></fieldset>
+  <div class="f"><label for="flN">${t('fl_note')}</label><textarea class="in" id="flN" maxlength="300" placeholder="${t('fl_note_ph')}">${esc(feelNoteOf(i))}</textarea></div>
+  <div class="dlg-f">${i.feel ? btn('feelDel', 'q', 'trash', t('fl_del'), `data-id="${i.id}"`) : btn('closeFeel', 'q', '', t('cancel'))}<button class="btn y">${ic('check')}${t('fl_save')}</button></div></form>`;
+  $('feelDlg').showModal(); ($('feelForm').querySelector('[name=feel]:checked') || $('fl-good')).focus();
+}
+function submitFeel(form) {
+  const i = S.items.find(x => x.id === form.dataset.id), c = form.querySelector('[name=feel]:checked'); if (!i) { $('feelDlg').close(); return; }
+  if (!c) { $('flErr').textContent = t('fl_need'); $('fl-good').focus(); return; }
+  const note = $('flN').value.trim(), same = i.sampleFeel && note === feelNoteOf(i);
+  Object.assign(i, { feel: c.value, feelNote: same ? '' : note, sampleFeel: same ? i.sampleFeel : '' }); $('feelDlg').close(); commit(); toast(t('fl_ok'));
+}
 function charts(sv, pl) {
   if (!sv.length && !pl.length) return `<section class="card"><h2>${t('cmp_t')}</h2><p class="muted" style="margin-top:8px">${t('cmp_e')}</p></section>`;
   const a = sum(sv), b = sum(pl), m = Math.max(a, b), seg = (v, max, c, k) => v ? `<i class="${c}" style="width:${v / max * 100}%" data-tip="${esc(k + ': ' + rp(v))}"></i>` : '';
   const rows = TRIG.map(k => ({ k, r: sum(sv.filter(i => i.trigger === k)), p: sum(pl.filter(i => i.trigger === k)) })).filter(x => x.r + x.p).sort((x, y) => y.r + y.p - x.r - x.p);
   const mx = rows[0].r + rows[0].p, top = [...rows].filter(x => x.k !== 'need' && x.r).sort((x, y) => y.r - x.r)[0];
   const row = (h, v, body, thin) => `<div><div class="bar-h"><span>${h}</span><span>${v}</span></div><div class="track ${thin}">${body}</div></div>`;
-  return `<div class="cols half"><section class="card"><h2>${t('cmp_t')}</h2><div class="bars">${row(`<i class="key s1"></i>${t('k_saved')}`, rp(a), seg(a, m, 's1', t('k_saved')), '')}${row(`<i class="key s2"></i>${t('k_plan')}`, rp(b), seg(b, m, 's2', t('k_plan')), '')}</div><p class="pct"><b>${Math.round(a / (a + b) * 100)}%</b><span>${t('pct')}</span></p></section>
+  return `<div class="cols half"><section class="card fill cmp"><h2>${t('cmp_t')}</h2><div class="bars">${row(`<i class="key s1"></i>${t('k_saved')}`, rp(a), seg(a, m, 's1', t('k_saved')), '')}${row(`<i class="key s2"></i>${t('k_plan')}`, rp(b), seg(b, m, 's2', t('k_plan')), '')}</div><p class="pct"><b>${Math.round(a / (a + b) * 100)}%</b><span>${t('pct')}</span></p></section>
   <section class="card"><h2>${t('trg_t')}</h2><p class="muted small" style="margin:4px 0 10px">${top ? t('trg_top', { x: t('tr_' + top.k), p: rp(top.r) }) : t('trg_p')}</p><div class="legend"><span><i class="key s1"></i>${t('k_s')}</span><span><i class="key s2"></i>${t('k_p')}</span></div><div class="bars" style="gap:14px;margin-top:14px">${rows.map(x => row(ic(x.k) + t('tr_' + x.k), rp(x.r + x.p), seg(x.r, mx, 's1', t('tr_' + x.k) + ', ' + t('k_s')) + seg(x.p, mx, 's2', t('tr_' + x.k) + ', ' + t('k_p')), 'thin')).join('')}</div></section></div>`;
 }
 const langSw = p => `<div class="lang" role="group" aria-label="${t('lang_label')}">${['id', 'en'].map(l => `<button type="button" data-act="lang" data-l="${l}" id="${p}-${l}" aria-pressed="${S.settings.lang === l}" aria-label="${l === 'id' ? 'Bahasa Indonesia' : 'English'}">${l.toUpperCase()}</button>`).join('')}</div>`;
@@ -807,7 +892,7 @@ function renderChrome() {
   document.documentElement.lang = S.settings.lang; document.documentElement.dataset.theme = S.settings.theme;
   document.querySelector('meta[name=theme-color]').content = S.settings.theme === 'dark' ? '#131B28' : '#FFFDF9';
   document.title = r === 'dashboard' ? t('title') : t('nav_' + r) + ' | CartLock'; $('skip').textContent = t('skip');
-  $('top').innerHTML = `<div class="top-in"><a class="logo" href="#dashboard" aria-label="CartLock">${avatar('deer')}<span>CartLock</span></a><nav class="nav" id="nav" aria-label="${t('nav_main')}">${ROUTES.map(k => `<a href="#${k}" id="n-${k}" ${cur(k)}>${t('nav_' + k)}</a>`).join('')}</nav>${langSw('h')}<button class="add-btn" id="hAdd" data-act="add" aria-label="${t('park_cta')}" title="${t('park_cta')}">${ic('plus')}</button><button class="av-btn" id="hAv" data-act="goto" data-to="settings" aria-label="${t('profile_open', { a: esc(S.profile.alias) })}" title="${esc(S.profile.alias)}">${avatar(S.profile.avatar)}</button></div>`;
+  $('top').innerHTML = `<div class="top-in"><a class="logo" href="#dashboard" aria-label="CartLock"><svg viewBox="0 0 200 200" aria-hidden="true">${appIcon}</svg><span>CartLock</span></a><nav class="nav" id="nav" aria-label="${t('nav_main')}">${ROUTES.map(k => `<a href="#${k}" id="n-${k}" ${cur(k)}>${t('nav_' + k)}</a>`).join('')}</nav>${langSw('h')}<button class="add-btn" id="hAdd" data-act="add" aria-label="${t('park_cta')}" title="${t('park_cta')}">${ic('plus')}</button><button class="av-btn" id="hAv" data-act="goto" data-to="settings" aria-label="${t('profile_open', { a: esc(S.profile.alias) })}" title="${esc(S.profile.alias)}">${avatar(S.profile.avatar)}</button></div>`;
   const open = $('fab').classList.contains('open');
   $('fab').innerHTML = `<ul class="dial" id="dial">${ROUTES.map((k, n) => `<li style="--n:${n}"><a href="#${k}" ${cur(k)}>${t('dial_' + k)}<span>${ic(k)}</span></a></li>`).join('')}</ul><button class="fab-b" id="fabB" data-act="fab" aria-expanded="${open}" aria-controls="dial" aria-label="${t(open ? 'menu_close' : 'menu_open')}">${avatar('mag')}${ic('x')}</button>`;
 }
@@ -891,7 +976,7 @@ function submitItem(form) {
     if (i.sampleKey && name === nameOf(i)) data.name = ''; else i.sampleKey = '';
     if (i.sampleNote && note === noteOf(i)) data.note = ''; else i.sampleNote = '';
     Object.assign(i, data);
-  } else S.items.push({ id: uid(), sampleKey: '', sampleNote: '', ...data, status: 'locked', round: S.challenge.round + (S.challenge.status === 'done' ? 1 : 0), createdAt: Date.now(), decidedAt: null, bought: false, demo: false });
+  } else S.items.push({ id: uid(), sampleKey: '', sampleNote: '', ...data, status: 'locked', round: S.challenge.round + (S.challenge.status === 'done' ? 1 : 0), createdAt: Date.now(), decidedAt: null, bought: false, demo: false, ...NOFEEL });
   $('itemDlg').close(); commit(); toast(i ? t('edited_ok') : t('parked_ok', { x: name }), 'parking');
 }
 function fmtPrice(el) { const right = el.value.slice(el.selectionStart).replace(/\D/g, '').length, d = el.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 12); el.value = d ? num(+d) : ''; let p = el.value.length, k = right; while (p > 0 && k > 0) { if (/\d/.test(el.value[p - 1])) k--; p--; } el.setSelectionRange(p, p); }
@@ -903,7 +988,7 @@ function setFab(on) { const f = $('fab'), b = $('fabB'); f.classList.toggle('ope
 function setDemo(on) {
   if (on && !S.demo) { S.demo = { challenge: { ...S.challenge } }; S.challenge = { round: S.challenge.round, status: 'done', elapsed: TOTAL, since: null }; }
   else if (!on && S.demo) { S.challenge = S.demo.challenge; S.demo = null;
-    S.items.forEach(i => { if (i.demo) Object.assign(i, { status: 'locked', decidedAt: null, bought: false, demo: false }); if (i.round > S.challenge.round) i.round = S.challenge.round + (S.challenge.status === 'done' ? 1 : 0); });
+    S.items.forEach(i => { if (i.demo) Object.assign(i, { status: 'locked', decidedAt: null, bought: false, demo: false, ...NOFEEL }); if (i.round > S.challenge.round) i.round = S.challenge.round + (S.challenge.status === 'done' ? 1 : 0); });
     ui.day = null; ui.draft = null; }
 }
 function decide(id, status) {
@@ -925,8 +1010,10 @@ const A = {
   day(b) { const d = +b.dataset.d; ui.editing = false; if (ui.route !== 'checkin') { go('checkin', false); ui.day = d; render(); focusTitle(); } else { ui.day = d; render(); } },
   ciEdit() { ui.editing = true; ui.draft = null; render(); $('ciSave').focus({ preventScroll: true }); }, ciCancel() { ui.editing = false; ui.draft = null; render(); $('ciEdit').focus({ preventScroll: true }); },
   release: b => decide(b.dataset.id, 'released'), plan: b => decide(b.dataset.id, 'planned'),
-  undo(b) { const i = S.items.find(x => x.id === b.dataset.id); Object.assign(i, { status: 'locked', decidedAt: null, bought: false, demo: false }); commit(); toast(t('undone', { x: nameOf(i) }), 'undo'); focusTitle(); },
-  bought(b) { const i = S.items.find(x => x.id === b.dataset.id); i.bought = !i.bought; commit(); },
+  undo(b) { const i = S.items.find(x => x.id === b.dataset.id); Object.assign(i, { status: 'locked', decidedAt: null, bought: false, demo: false, ...NOFEEL }); commit(); toast(t('undone', { x: nameOf(i) }), 'undo'); focusTitle(); },
+  bought(b) { const i = S.items.find(x => x.id === b.dataset.id); i.bought = !i.bought; commit(); if (i.bought) toast(t('bought_ok'), 'need'); },
+  feel: b => openFeel(b.dataset.id), feelNext() { const n = toFeel()[0]; if (n) openFeel(n.id); }, closeFeel: () => $('feelDlg').close(),
+  feelDel(b) { const i = S.items.find(x => x.id === b.dataset.id); $('feelDlg').close(); if (i) { Object.assign(i, NOFEEL); commit(); toast(t('fl_deleted'), 'trash'); } },
   del(b) { const i = S.items.find(x => x.id === b.dataset.id); ask(t('del_t', { x: esc(nameOf(i)) }), t('del_b'), t('del'), () => { const n = nameOf(i); S.items = S.items.filter(x => x.id !== i.id); commit(); toast(t('deleted', { x: n }), 'trash'); focusTitle(); }); },
   lang(b) { S.settings.lang = b.dataset.l; commit(); },
   demoOn() { setDemo(true); commit(); toast(t('demo_on_ok'), 'ff'); focusTitle(); }, demoOff() { setDemo(false); commit(); toast(t('demo_off_ok'), 'reset'); focusTitle(); },
@@ -951,6 +1038,7 @@ document.addEventListener('change', e => { const k = e.target.dataset.chg;
   if (k === 'avatar') { S.profile.avatar = e.target.value; commit(); }
   if (k === 'demo') { setDemo(e.target.checked); commit(); toast(t(S.demo ? 'demo_on_ok' : 'demo_off_ok'), S.demo ? 'ff' : 'reset'); }
   if (e.target.id === 'alias') { S.profile.alias = e.target.value.trim() || ALIAS; commit(); }
+  if (e.target.name === 'feel') $('flErr').textContent = '';
   if (e.target.name === 'av') { ui.draft.avoided = e.target.value === '1'; $('ciErr').textContent = ''; }
 });
 document.addEventListener('input', e => { const el = e.target;
@@ -962,6 +1050,7 @@ document.addEventListener('input', e => { const el = e.target;
 });
 document.addEventListener('submit', e => { e.preventDefault();
   if (e.target.id === 'itemForm') submitItem(e.target);
+  if (e.target.id === 'feelForm') submitFeel(e.target);
   if (e.target.id === 'ciForm') { const f = ui.draft; if (f.avoided === null) { $('ciErr').textContent = t('ci_need'); $('ciY').focus(); return; }
     const old = S.checkins[f.d]; S.checkins[f.d] = { avoided: f.avoided, level: f.level, note: f.note.trim(), sampleNote: old && old.sampleNote && f.note === t(old.sampleNote) ? old.sampleNote : '', at: old ? old.at : Date.now() };
     ui.editing = false; ui.draft = null; commit(); toast(t('ci_saved', { n: f.d })); $('ciEdit').focus({ preventScroll: true }); }
