@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CartLock</title>
+<meta name="description" content="CartLock: tantangan 5 hari mengunci keranjang, memarkir godaan belanja, dan menghitung uang yang terselamatkan. A 5-day challenge to beat impulse buying.">
+<meta name="theme-color" content="#FFFDF9">
+<meta property="og:title" content="CartLock">
+<meta property="og:description" content="Lock the cart for 5 days. Park temptations, then decide with a clear head.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231E293B'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%23DCEEF8' stroke-width='6'/%3E%3Crect x='14' y='28' width='36' height='27' rx='8' fill='%23F5C242'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%231E293B'/%3E%3Cpath d='M30 40h4l1 8h-6z' fill='%231E293B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --yellow:#F5C242; --yellow-deep:#EAB308; --orange:#F28C4B; --orange-deep:#EA580C;
+  --sage:#7CB37B; --green:#10B981; --navy:#1E293B;
+  --chart-saved:#0E9F6E; --chart-plan:#EA580C;
+  --bg:#FFFDF9; --card:#FFFFFF; --sunk:#F8F4EC; --line:#EDE6DA; --field:#8A94A3;
+  --ink:#1E293B; --ink-2:#556172;
+  --sky:#DCEEF8; --sky-ink:#1F5F9C; --sage-bg:#E6F3E4; --sage-ink:#2C6A35;
+  --gold-bg:#FDF1CF; --gold-ink:#7A5200; --peach:#FDE9DA; --peach-ink:#A8410B;
+  --sky-1:#C6E1F3; --sky-2:#AFD3EC; --hill:#A9CFA4; --cloud:#FFFFFF;
+  --shadow:0 1px 2px rgba(94,72,40,.05),0 10px 28px rgba(94,72,40,.07);
+  --shadow-lg:0 18px 50px rgba(30,41,59,.22);
+  --focus:#2F6FB3;
+  --r:22px;
+  --head:"Baloo 2","Plus Jakarta Sans",system-ui,sans-serif;
+  --body:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#131B28; --card:#1E293B; --sunk:#172131; --line:#2F3C50; --field:#7F8DA1;
+  --ink:#F3F0E9; --ink-2:#B0BCCC;
+  --sky:#223A54; --sky-ink:#A9D3F2; --sage-bg:#213D31; --sage-ink:#A6DBA4;
+  --gold-bg:#3D341D; --gold-ink:#F7D477; --peach:#43291E; --peach-ink:#FBB489;
+  --sky-1:#2C4967; --sky-2:#34567A; --hill:#35594A; --cloud:#3A5878;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 10px 28px rgba(0,0,0,.2);
+  --focus:#8EC5F0;
+  color-scheme:dark;
+}
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 var(--body);font-variant-numeric:tabular-nums;min-height:100dvh;overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(1.9rem,1.4rem + 2.2vw,2.8rem);font-weight:800}
+h2{font-size:1.5rem}
+h3{font-size:1.18rem}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+svg{display:block}
+a{color:var(--sky-ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1:focus,h2:focus,main:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem;line-height:1.5}
+.skip{position:fixed;left:16px;top:-80px;background:var(--card);padding:10px 16px;border-radius:12px;z-index:100}
+.skip:focus{top:12px}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.stuck{border-color:var(--line)}
+.top-in{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font:800 1.3rem/1 var(--head);color:var(--ink);text-decoration:none;margin-right:auto}
+.logo svg{width:42px;height:42px}
+.nav{display:none}
+.nav a{display:block;padding:9px 12px;border-radius:12px;font-size:.9rem;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.nav a:hover{color:var(--ink);background:var(--sunk)}
+.nav a[aria-current]{color:var(--ink);background:var(--gold-bg)}
+.lang{display:flex;background:var(--sunk);border-radius:12px;padding:3px}
+.lang button{border:0;background:none;min-width:36px;height:38px;border-radius:10px;font-size:.8rem;font-weight:700;color:var(--ink-2)}
+.lang button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(30,41,59,.14)}
+.av-btn{border:0;background:none;padding:0;width:44px;height:44px;border-radius:50%;flex:none;transition:transform .2s}
+.av-btn:hover{transform:scale(1.06)}
+.add-btn{border:0;width:44px;height:44px;border-radius:14px;background:var(--yellow);color:#1E293B;display:grid;place-items:center;flex:none}
+.add-btn:hover{background:#FFD15A}
+@media(min-width:768px){
+  .nav{display:flex;gap:2px;margin:0 auto}
+  .logo{margin-right:0}
+}
+@media(min-width:768px) and (max-width:1000px){
+  .nav a{padding:9px 8px;font-size:.82rem}.top-in{gap:8px;padding-inline:14px}.logo span{display:none}
+}
+@media(max-width:359px){.logo span{display:none}}
+/* ---------- Layout ---------- */
+main{max-width:1120px;margin:auto;padding:8px 20px 120px;display:block}
+.view{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.view.enter{animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.cols{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.stack{display:grid;gap:22px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.page-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-top:18px}
+.page-h p{max-width:58ch;color:var(--ink-2);margin-top:6px}
+/* ---------- Buttons ---------- */
+.btn{border:2px solid transparent;border-radius:999px;min-height:48px;padding:10px 22px;font-weight:700;font-size:.97rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2;text-decoration:none;transition:background .18s,transform .18s,border-color .18s}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--yellow);color:#1E293B}.btn.y:hover{background:#FFD15A}
+.btn.o{background:var(--card);border-color:var(--ink);color:var(--ink)}.btn.o:hover{background:var(--sunk)}
+.btn.g{background:#7CB37B;color:#14261A}.btn.g:hover{background:#8CC48B}
+.btn.p{background:var(--peach);color:var(--peach-ink)}.btn.p:hover{border-color:currentColor}
+.btn.q{background:var(--sunk);color:var(--ink)}.btn.q:hover{border-color:var(--line)}
+.btn.d{background:#B42318;color:#fff}.btn.d:hover{background:#961B12}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:.89rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.ico{border:0;background:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ink-2)}
+.ico:hover{background:var(--sunk);color:var(--ink)}
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--sky);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate}
+.hero-t{padding:26px 24px 0;display:grid;gap:10px;justify-items:start}
+.hero-t .hi{font-weight:700;color:var(--sky-ink);overflow-wrap:anywhere}
+.hero-t .msg{max-width:42ch}
+.hero-t .btn{margin-top:6px}
+.hero-art{height:210px;align-self:end;margin-top:4px}
+.hero-art svg{width:100%;height:100%;overflow:visible}
+.sk1{fill:var(--sky-1)}.sk2{fill:var(--sky-2)}.hill{fill:var(--hill)}.cloud{fill:var(--cloud)}.ground{fill:var(--card)}.win{fill:var(--sky)}
+.spark{stroke:var(--yellow-deep);stroke-width:7;stroke-linecap:round;fill:none}
+@media(min-width:768px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:310px}
+  .hero-t{padding:36px 0 36px 40px;align-content:center;z-index:1}
+  .hero-art{height:310px}
+}
+.foxy{transform-origin:50% 100%;animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.012)}}
+/* ---------- Sample banner ---------- */
+.note{display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--gold-bg);color:var(--gold-ink);border-radius:18px;padding:10px 12px 10px 18px;font-size:.9rem;font-weight:600}
+.note p{flex:1 1 240px}
+.note .btn{background:var(--card);color:var(--ink)}
+.note.sky{background:var(--sky);color:var(--sky-ink)}
+/* ---------- Timer ---------- */
+.timer{display:grid;gap:20px;justify-items:center}
+.ring{position:relative;width:212px;height:212px}
+.ring svg{width:100%;height:100%}
+.ring .tr{stroke:var(--sunk)}[data-theme="dark"] .ring .tr{stroke:#33435A}
+.ring .pr{stroke:var(--yellow);transition:stroke-dasharray .5s linear}
+.ring.done .pr{stroke:var(--sage)}
+.ring .tr,.ring .pr{fill:none;stroke-width:15;stroke-linecap:round}
+.ring-in{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center}
+.ring-in b{font:800 2.5rem/1 var(--head)}
+.ring-in .i{width:30px;height:30px;color:var(--gold-ink);margin-bottom:6px}
+.ring.done .ring-in .i{color:var(--sage-ink)}
+.ring-in span{font-size:.85rem;color:var(--ink-2);font-weight:600}
+.t-side{display:grid;gap:16px;width:100%;justify-items:center;text-align:center}
+.dhms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:400px}
+.dhms div{text-align:center;background:var(--sunk);border-radius:16px;padding:10px 4px 8px}
+.dhms b{display:block;font:800 1.85rem/1.1 var(--head);font-variant-numeric:tabular-nums}
+.dhms span{font-size:.78rem;color:var(--ink-2);font-weight:600}
+.timer .row{justify-content:center}
+@media(min-width:560px){
+  .timer{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:28px}
+  .t-side{justify-items:start;text-align:left}.timer .row{justify-content:flex-start}
+}
+/* ---------- Money ---------- */
+.money{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);height:100%}
+.m{border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.m.saved{background:var(--sage-bg);color:var(--sage-ink)}
+.m.lock{background:var(--sky);color:var(--sky-ink)}
+.m .lab{font-weight:700;font-size:.95rem}
+.m .val{font:800 clamp(1.7rem,1.3rem + 1.4vw,2.3rem)/1.15 var(--head);color:var(--ink);overflow-wrap:anywhere}
+.m svg.art{width:66px;height:66px}
+/* ---------- Day badges ---------- */
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.day{width:100%;border:2px solid transparent;background:var(--sunk);border-radius:18px;padding:12px 4px 10px;display:grid;justify-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--ink-2);transition:background .25s,border-color .2s}
+.day .b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink-2);transition:background .3s}
+.day.ok{background:var(--sage-bg);color:var(--sage-ink)}
+.day.ok .b{background:#7CB37B;color:#14261A}
+.day.now:not(.ok){background:var(--gold-bg);color:var(--gold-ink)}
+.day.now:not(.ok) .b{background:var(--yellow);color:#1E293B}
+.day[aria-pressed="true"]{border-color:var(--ink)}
+.day:disabled{cursor:not-allowed}
+button.day:not(:disabled):hover{border-color:var(--field)}
+.streak{display:inline-flex;gap:8px;align-items:center;background:var(--peach);color:var(--peach-ink);font-weight:700;border-radius:999px;padding:7px 14px;font-size:.9rem}
+.streak svg{width:20px;height:20px}
+/* ---------- Items ---------- */
+.items{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));list-style:none;margin:0;padding:0}
+.item{display:flex;flex-direction:column;gap:10px;height:100%;padding:14px 20px 18px}
+.item h3{overflow-wrap:anywhere}
+.price{font:800 1.5rem/1.1 var(--head)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:700;background:var(--gold-bg);color:var(--gold-ink);line-height:1.35}
+.badge .i{width:15px;height:15px}
+.badge.ok{background:var(--sage-bg);color:var(--sage-ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.86rem;color:var(--ink-2);font-weight:600}
+.tags span{display:inline-flex;gap:6px;align-items:center}
+.tags .i{width:16px;height:16px}
+.item .n{font-size:.9rem;color:var(--ink-2);overflow-wrap:anywhere}
+.item .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;margin:-4px -8px -4px 0}
+.item .hd>div{display:flex;flex:none}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .g{flex:1;min-width:0}
+.list .g b{display:block;overflow-wrap:anywhere;line-height:1.35}
+.list .pr{font-weight:800;white-space:nowrap}
+.list .dot{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--sky);color:var(--sky-ink);flex:none}
+.list .dot.g1{background:var(--sage-bg);color:var(--sage-ink)}.list .dot.o1{background:var(--peach);color:var(--peach-ink)}
+.list.wrap li{flex-wrap:wrap}
+.list .acts{display:flex;align-items:center}
+.list.wrap{container-type:inline-size}
+@container(max-width:390px){.list.wrap .acts{width:100%;padding-left:54px;margin-top:-8px;justify-content:space-between}}
+@container(max-width:540px){.list.plan .acts{width:100%;padding-left:54px;margin-top:-4px;justify-content:space-between}}
+.bought b{text-decoration:line-through;text-decoration-thickness:1.5px}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:30px 20px}
+.empty svg.fx{width:130px;height:130px}
+.empty p{max-width:44ch;color:var(--ink-2)}
+.empty .btn{margin-top:6px}
+/* ---------- How ---------- */
+.how{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.how li{display:flex;gap:16px;align-items:center}
+.how svg{width:58px;height:58px;flex:none}
+@media(min-width:768px){.how{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}}
+/* ---------- Forms ---------- */
+.f{display:grid;gap:6px}
+.f>label,.f legend,.lbl{font-weight:700;font-size:.92rem;padding:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.in{width:100%;min-height:50px;border:1.5px solid var(--field);border-radius:14px;background:var(--card);padding:11px 14px;font-size:1rem}
+textarea.in{resize:vertical;min-height:84px;line-height:1.5}
+.in::placeholder{color:var(--ink-2);opacity:.8}
+.in:focus{outline:3px solid var(--focus);outline-offset:1px}
+.in[aria-invalid="true"]{border-color:#C93B2B}
+.err{color:#B42318;font-size:.86rem;font-weight:600}[data-theme="dark"] .err{color:#FFA79B}
+.err:empty{display:none}
+.rp{position:relative}.rp span{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--ink-2)}.rp .in{padding-left:46px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;gap:7px;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:.9rem;font-weight:600}
+.chips .i{width:17px;height:17px}
+.chips input:checked+span{background:var(--gold-bg);border-color:var(--yellow-deep);color:var(--gold-ink)}
+.chips input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.two{display:grid;gap:12px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.pick{position:relative;cursor:pointer;display:flex}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{flex:1;display:flex;gap:10px;align-items:center;justify-content:center;min-height:58px;border-radius:18px;border:2px solid var(--line);font-weight:700;padding:8px 14px;text-align:center;line-height:1.3}
+.pick input:checked+span{border-color:#7CB37B;background:var(--sage-bg);color:var(--sage-ink)}
+.pick.alt input:checked+span{border-color:var(--orange);background:var(--peach);color:var(--peach-ink)}
+.pick input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--orange-deep);height:36px;margin:0;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-2);font-weight:600}
+.sw{appearance:none;width:54px;height:32px;border-radius:99px;background:var(--field);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.sw::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:4px;left:4px;transition:transform .2s}
+.sw:checked{background:#3F8A4B}.sw:checked::after{transform:translateX(22px)}
+/* ---------- Review & charts ---------- */
+.review{background:var(--gold-bg);border-radius:28px;padding:24px;display:grid;gap:20px;overflow:hidden}
+.review .case{background:var(--card);border-radius:var(--r);padding:22px;display:grid;gap:14px;animation:rise .35s ease-out}
+.review .case .price{font-size:2.1rem}
+.review .foxside{display:none}
+.decide{display:grid;gap:12px}
+.decide .btn{min-height:58px}
+.prog{display:flex;gap:6px}.prog i{height:8px;border-radius:9px;flex:1;background:var(--card);max-width:60px}.prog i.on{background:#7CB37B}
+@media(min-width:560px){.decide{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){.review{grid-template-columns:minmax(0,1fr) 260px;padding:32px 20px 32px 32px}.review .foxside{display:block;align-self:end;margin-bottom:-32px}.review .foxside svg{width:100%}.review>div{min-width:0}}
+.bars{display:grid;gap:18px;margin-top:18px}
+.bar-h{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.93rem;margin-bottom:7px}
+.bar-h span:first-child{display:inline-flex;gap:8px;align-items:center}
+.bar-h .i{width:17px;height:17px;color:var(--ink-2)}
+.key{width:12px;height:12px;border-radius:4px;display:inline-block;flex:none}
+.track{display:flex;gap:2px;height:22px;border-left:1px solid var(--field)}
+.track.thin{height:16px}
+.pct{display:flex;gap:16px;align-items:center;margin-top:24px;background:var(--sage-bg);color:var(--sage-ink);border-radius:18px;padding:14px 18px;font-weight:600;font-size:.93rem;line-height:1.45}.pct b{font:800 2.3rem/1 var(--head);color:var(--ink)}
+.track i{display:block;min-width:3px;transition:width .6s cubic-bezier(.2,.8,.2,1);border-radius:0}
+.track i:last-child{border-radius:0 4px 4px 0}
+.track i:focus-visible{outline-offset:1px}
+.s1{background:var(--chart-saved)}.s2{background:var(--chart-plan)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.tip{position:fixed;z-index:60;background:#1E293B;color:#fff;font-size:.84rem;font-weight:600;border-radius:10px;padding:7px 11px;pointer-events:none;opacity:0;transition:opacity .12s;max-width:240px;border:1px solid #40506A}
+.tip.on{opacity:1}
+/* ---------- Settings ---------- */
+.avs{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:8px}
+.avs label{position:relative;cursor:pointer;text-align:center;font-size:.84rem;font-weight:700;line-height:1.3}
+.avs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.avs .a{display:grid;gap:8px;justify-items:center;align-content:start;padding:12px 6px;border-radius:18px;border:2px solid transparent;height:100%}
+.avs small{display:block;font-weight:500;color:var(--ink-2);font-size:.78rem}
+.avs svg{width:78px;height:78px}
+.avs input:checked+.a{border-color:var(--yellow-deep);background:var(--gold-bg)}
+.avs input:focus-visible+.a{outline:3px solid var(--focus);outline-offset:2px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.set:first-of-type{border-top:0}
+.set>div:first-child{min-width:0}
+.set b{display:block}
+.set .lang button{min-width:52px;padding:0 12px}
+@media(max-width:520px){.set.brk{flex-direction:column;align-items:stretch}.set.brk .btn{width:100%}.set.brk .row{flex-direction:column;align-items:stretch}}
+/* ---------- FAB ---------- */
+.scrim{position:fixed;inset:0;background:rgba(30,41,59,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:29}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:30}
+.fab-b{width:68px;height:68px;border-radius:50%;border:4px solid var(--card);background:var(--yellow);box-shadow:0 8px 24px rgba(122,82,0,.34);padding:0;display:grid;place-items:center;color:#1E293B;transition:transform .25s}
+.fab-b:active{transform:scale(.94)}
+.fab-b>*{grid-area:1/1;transition:opacity .2s,transform .3s}
+.fab-b .fx{width:60px;height:60px;border-radius:50%}
+.fab-b .i{width:30px;height:30px;opacity:0;transform:rotate(-90deg)}
+.fab.open .fab-b .fx{opacity:0;transform:rotate(60deg)}
+.fab.open .fab-b .i{opacity:1;transform:none}
+.dial{position:absolute;right:0;bottom:82px;display:grid;gap:10px;justify-items:end;list-style:none;margin:0;padding:0;visibility:hidden;transition:visibility .25s}
+.fab.open .dial{visibility:visible}
+.dial li{opacity:0;transform:translateY(18px) scale(.9);transform-origin:100% 100%;transition:opacity .2s,transform .28s cubic-bezier(.2,.9,.3,1.15);transition-delay:calc(var(--n)*22ms)}
+.fab.open .dial li{opacity:1;transform:none;transition-delay:calc((4 - var(--n))*38ms)}
+.dial a{display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;border-radius:999px;padding:6px 6px 6px 20px;min-height:54px;white-space:nowrap;box-shadow:0 6px 18px rgba(30,41,59,.18)}
+.dial a>span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--sky-ink)}
+.dial a[aria-current]>span{background:var(--yellow);color:#1E293B}
+.fab.open~.scrim,.scrim.on{opacity:1;visibility:visible}
+@media(min-width:768px){.fab,.scrim{display:none}main{padding-bottom:60px}}
+/* ---------- Dialog, toast ---------- */
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:26px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:var(--shadow-lg);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1)}
+dialog::backdrop{background:rgba(30,41,59,.5);animation:fade .25s}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.97)}}@keyframes fade{from{opacity:0}}
+.dlg{padding:22px;display:grid;gap:16px}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dlg-f{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.dlg-f .btn{flex:1 1 auto;padding-inline:18px}
+#confirm{width:min(430px,calc(100vw - 24px))}
+@media(max-width:600px){#itemDlg{margin-bottom:0;width:100%;max-width:100%;border-radius:26px 26px 0 0}}
+.toasts{position:fixed;left:50%;top:78px;transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(400px,calc(100vw - 32px));pointer-events:none}
+.toast{pointer-events:auto;background:#1E293B;color:#fff;border:1px solid #40506A;border-radius:16px;padding:12px 16px;font-weight:600;font-size:.92rem;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow-lg);animation:rise .25s ease-out}
+.toast .i{color:var(--yellow)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+/* ---------- Tour ---------- */
+.tour{position:fixed;inset:0;z-index:70}
+.tour[hidden]{display:none}
+.spot{position:fixed;border-radius:24px;box-shadow:0 0 0 4px var(--yellow),0 0 0 200vmax rgba(20,28,42,.68);transition:all .35s cubic-bezier(.3,.8,.3,1);pointer-events:none}
+.tcard{position:fixed;width:min(390px,calc(100vw - 24px));background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow-lg);display:grid;gap:12px;transition:top .35s,left .35s}
+.tcard:focus{outline:none}
+.tcard .hd{display:flex;gap:12px;align-items:center}
+.tcard .hd svg{width:60px;height:60px;flex:none}
+.tcard .ft{display:flex;gap:8px;align-items:center}
+.tcard .ft .btn{min-height:44px;padding:8px 16px;font-size:.9rem}
+.tcard .ft .sp{margin-right:auto}
+.lnk{border:0;background:none;font-weight:700;color:var(--ink-2);min-height:44px;padding:0 6px;font-size:.9rem}
+.lnk:hover{color:var(--ink);text-decoration:underline}
+html.lock{overflow:hidden}
+@media(min-width:900px){
+  .cols.dash{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+  .cols.half{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip"></a>
+<header class="top" id="top"></header>
+<main id="main" tabindex="-1"></main>
+<div class="fab" id="fab"></div>
+<div class="scrim" id="scrim"></div>
+<dialog id="itemDlg" aria-labelledby="dlgT"></dialog>
+<dialog id="confirm" aria-labelledby="cfT"></dialog>
+<div class="tour" id="tour" hidden></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<input type="file" id="file" accept="application/json,.json" hidden>
+<noscript><p style="padding:24px">CartLock membutuhkan JavaScript. / CartLock needs JavaScript.</p></noscript>
+<script>
+'use strict';
+/* =====================================================================
+   1. TRANSLATIONS  key: [Bahasa Indonesia, English]
+   ===================================================================== */
+const TR = {
+  skip:['Lompat ke konten','Skip to content'],
+  title:['CartLock: kunci keranjang 5 hari','CartLock: lock your cart for 5 days'],
+  nav_main:['Navigasi utama','Main navigation'],
+  nav_dashboard:['Dasbor','Dashboard'], nav_parking:['Parkir Godaan','Parking Lot'], nav_checkin:['Check-in','Check-in'],
+  nav_vault:['Brankas','Vault'], nav_settings:['Setelan','Settings'],
+  dial_dashboard:['Dasbor (Timer 5 Hari)','Dashboard (5-Day Timer)'], dial_parking:['Parkir (Tahan Godaan)','Parking Lot (Hold It)'],
+  dial_checkin:['Check-in Harian','Daily Check-in'], dial_vault:['Brankas & Evaluasi','Saved Vault & Review'], dial_settings:['Setelan & Profil','Settings & Profile'],
+  menu_open:['Buka menu navigasi','Open navigation menu'], menu_close:['Tutup menu navigasi','Close navigation menu'],
+  lang_label:['Bahasa','Language'], profile_open:['Buka profil {a}','Open {a}\'s profile'],
+  park_cta:['Parkir Godaan','Park a Temptation'], close:['Tutup','Close'], cancel:['Batal','Cancel'],
+  hi:['Halo, {a}!','Hello, {a}!'],
+  h_idle:['Kunci keranjang, tahan 5 hari','Lock the cart, hold for 5 days'],
+  m_idle:['Flash sale cuma menang kalau kamu buru-buru. Mulai tantangan dan beri waktu untuk berpikir jernih.','Flash sales only win when you rush. Start the challenge and give yourself time to think clearly.'],
+  h_d1:['Kasus dibuka, keranjang terkunci','Case opened, cart locked'],
+  m_d1:['Hari pertama biasanya paling gatal. Kalau ada yang menggoda, parkir dulu. Jangan checkout.','Day one usually itches the most. If something tempts you, park it. Don\'t check out.'],
+  h_d2:['Ikuti jejak notifikasinya','Follow the notification trail'],
+  m_d2:['Dari mana godaanmu datang? Catat pemicunya dan matikan satu notifikasi promo hari ini.','Where do your temptations come from? Log the trigger and mute one promo notification today.'],
+  h_d3:['Setengah jalan, gembok aman','Halfway there, padlock secure'],
+  m_d3:['Coba cek barang di parkiran. Masih sepenting tiga hari lalu?','Look over your parked items. Do they still feel as urgent as they did?'],
+  h_d4:['Godaannya mulai memudar','The temptation is fading'],
+  m_d4:['Diskon selalu datang lagi. Uangmu belum tentu. Tinggal sedikit lagi, Detektif.','Discounts always come back. Your money might not. Nearly there, Detective.'],
+  h_d5:['Hari terakhir penyelidikan','Last day of the investigation'],
+  m_d5:['Siapkan keputusanmu. Begitu timer habis, kita periksa isi parkiran satu per satu.','Get your verdicts ready. When the timer ends, we go through the lot one item at a time.'],
+  h_paused:['Penyelidikan dijeda','Investigation paused'],
+  m_paused:['Timer berhenti, tapi gembok tetap terpasang. Lanjutkan kapan pun kamu siap.','The timer has stopped, but the padlock stays on. Resume whenever you\'re ready.'],
+  h_done:['5 hari selesai, saatnya memutuskan','5 days done, time to decide'],
+  m_done:['Kepalamu sudah dingin. Mana yang benar-benar perlu, dan mana yang bisa dilepas?','You\'ve cooled off. Which items do you truly need, and which can you let go?'],
+  m_done0:['Semua kasus sudah diputuskan. Mulai tantangan baru saat kamu siap.','Every case is settled. Start a new challenge when you\'re ready.'],
+  sample_note:['Ini data contoh supaya kamu bisa lihat cara kerjanya.','This is sample data so you can see how things work.'],
+  sample_clear:['Mulai dari nol','Start fresh'],
+  sample_ct:['Hapus data contoh?','Remove the sample data?'],
+  sample_cb:['Tantangan dan barang contoh akan dihapus. Barang yang kamu tambahkan sendiri tetap ada.','The sample challenge and items will be removed. Items you added yourself will stay.'],
+  sample_done:['Data contoh dihapus. Selamat bertugas!','Sample data removed. Your case begins!'],
+  demo_note:['Mode demo aktif: timer dilompati ke akhir hari ke-5.','Demo mode is on: the timer has jumped to the end of day 5.'],
+  demo_off:['Matikan demo','Turn demo off'],
+  timer_t:['Timer 5 hari','5-day timer'], day_n:['Hari {n}','Day {n}'], of5:['dari 5','of 5'],
+  st_done:['Selesai','Complete'], st_paused:['Dijeda','Paused'],
+  t_idle:['5 hari penuh tanpa checkout impulsif.','Five full days with no impulse checkouts.'],
+  t_run:['Evaluasi terbuka {d}','Review unlocks {d}'], t_paused:['Lanjutkan untuk meneruskan hitungan.','Resume to keep counting down.'],
+  t_done:['{n} barang menunggu keputusanmu.','{n} items are waiting for your verdict.'],
+  t_done1:['1 barang menunggu keputusanmu.','1 item is waiting for your verdict.'],
+  t_done0:['Tidak ada barang yang menunggu keputusan.','No items are waiting for a verdict.'],
+  days:['Hari','Days'], hours:['Jam','Hours'], mins:['Menit','Minutes'], secs:['Detik','Seconds'],
+  start:['Mulai Tantangan','Start Challenge'], pause:['Jeda','Pause'], resume:['Lanjutkan','Resume'], reset:['Ulang','Reset'],
+  start_new:['Mulai Tantangan Baru','Start New Challenge'], review_now:['Evaluasi Sekarang','Review Now'],
+  saved_lab:['Uang terselamatkan','Money saved'], saved_sub:['dari {n} barang yang dilepas','from {n} released items'], saved_sub1:['dari 1 barang yang dilepas','from 1 released item'],
+  lock_lab:['Terkunci di parkiran','Locked in the lot'], lock_sub:['{n} barang belum diputuskan','{n} items undecided'], lock_sub1:['1 barang belum diputuskan','1 item undecided'],
+  ci_t:['Check-in harian','Daily check-in'], streak:['Streak Detektif: {n} hari','Detective Streak: {n} days'], streak1:['Streak Detektif: 1 hari','Detective Streak: 1 day'],
+  ci_go:['Isi check-in hari {n}','Check in for day {n}'], ci_allgood:['Check-in hari ini sudah beres.','Today\'s check-in is done.'], ci_wait:['Check-in terbuka setelah tantangan dimulai.','Check-ins open once the challenge starts.'],
+  recent_t:['Terakhir diparkir','Recently parked'], see_all:['Lihat semua','See all'],
+  how_t:['Cara kerjanya','How it works'],
+  how1:['Parkir godaan','Park it'], how1b:['Catat barangnya di sini, bukan di keranjang toko.','Log the item here, not in the shop\'s cart.'],
+  how2:['Kunci 5 hari','Lock it for 5 days'], how2b:['Biarkan timer berjalan dan isi check-in setiap hari.','Let the timer run and check in each day.'],
+  how3:['Putuskan jernih','Decide clearly'], how3b:['Lepas dan simpan uangnya, atau rencanakan pembelian.','Release it and keep the money, or plan the purchase.'],
+  park_h:['Parkir Godaan','Parking Lot'],
+  park_p:['Pengin sesuatu? Parkir di sini dulu. Setelah 5 hari, baru putuskan.','Want something? Park it here first. Decide after 5 days.'],
+  locked_t:['Terkunci ({n})','Locked ({n})'], ready_t:['Siap dievaluasi ({n})','Ready for review ({n})'],
+  b_left:['Terkunci, {t} lagi','Locked, {t} left'], b_idle:['Terkunci, timer belum mulai','Locked, timer not started'], b_paused:['Terkunci, timer dijeda','Locked, timer paused'], b_next:['Terkunci untuk tantangan berikutnya','Locked for the next challenge'], b_ready:['Gembok terbuka','Unlocked'],
+  parked_on:['Diparkir {d}','Parked {d}'], edit:['Edit','Edit'], del:['Hapus','Delete'], edit_x:['Edit {x}','Edit {x}'], del_x:['Hapus {x}','Delete {x}'],
+  open_link:['Buka tautan','Open link'],
+  e_park_t:['Parkiran masih kosong','The lot is empty'], e_park_b:['Begitu ada barang yang menggoda, parkir di sini sebelum sempat checkout.','The moment something tempts you, park it here before you can check out.'],
+  add_t:['Parkir godaan baru','Park a new temptation'], edit_t:['Edit barang','Edit item'],
+  f_name:['Nama barang','Item name'], f_name_ph:['Misalnya: keyboard mekanik','For example: mechanical keyboard'],
+  f_price:['Perkiraan harga (IDR)','Estimated price (IDR)'], f_plat:['Platform atau toko','Platform or shop'], f_trig:['Apa pemicunya?','What triggered it?'],
+  f_note:['Catatan (opsional)','Note (optional)'], f_note_ph:['Kenapa kamu menginginkannya?','Why do you want it?'], f_link:['Tautan (opsional)','Link (optional)'],
+  e_name:['Isi nama barangnya dulu.','Enter the item name.'], e_price:['Isi harga lebih dari Rp0.','Enter a price above Rp0.'], e_link:['Tautan ini tidak valid. Contoh: https://toko.com/barang','That link isn\'t valid. Example: https://shop.com/item'],
+  save_park:['Kunci di Parkiran','Lock It in the Lot'], save_edit:['Simpan Perubahan','Save Changes'],
+  parked_ok:['{x} diparkir dan dikunci.','{x} is parked and locked.'], edited_ok:['Perubahan disimpan.','Changes saved.'],
+  del_t:['Hapus {x}?','Delete {x}?'], del_b:['Barang ini akan dihapus dari catatanmu dan tidak dihitung sebagai uang terselamatkan.','This item will be removed from your records and won\'t count as money saved.'], deleted:['{x} dihapus.','{x} deleted.'],
+  p_offline:['Toko offline','Offline store'], p_other:['Lainnya','Other'],
+  tr_flash:['Flash Sale','Flash Sale'], tr_bored:['Bosan','Bored'], tr_promo:['Notifikasi Promo','Promo Notification'], tr_social:['Media Sosial','Social Media'], tr_need:['Kebutuhan','Need'],
+  ci_h:['Check-in Harian','Daily Check-in'], ci_p:['Satu menit untuk jujur pada diri sendiri. Hari yang goyah tetap dihitung, asal dicatat.','One minute of honesty with yourself. Shaky days still count, as long as you log them.'],
+  ci_day_t:['Refleksi hari {n}','Day {n} reflection'], ci_q:['Apakah kamu berhasil tidak membuka aplikasi belanja {w}?','Did you avoid opening shopping apps {w}?'],
+  w_today:['hari ini','today'], w_day:['di hari ke-{n}','on day {n}'],
+  ci_yes:['Ya, Terkunci Rapat!','Yes, Locked Strong!'], ci_no:['Sempat Buka Sebentar','Opened Briefly'],
+  ci_level:['Tingkat godaan','Temptation level'], l1:['Tenang','Calm'], l2:['Sedikit tergoda','Slightly tempted'], l3:['Lumayan menggoda','Fairly tempting'], l4:['Berat','Tough'], l5:['Hampir checkout','Almost checked out'],
+  ci_note:['Catatan singkat','Short note'], ci_note_ph:['Apa yang membantumu bertahan?','What helped you hold on?'],
+  ci_save:['Simpan Check-in','Save Check-in'], ci_need:['Pilih salah satu jawaban dulu.','Choose an answer first.'], ci_saved:['Hari {n} tercatat. Lencana menyala!','Day {n} logged. Badge lit!'],
+  ci_edit:['Ubah check-in','Edit check-in'], ci_open:['terbuka','open'], ci_ok:['selesai','done'], ci_locked:['terkunci','locked'],
+  ci_idle_t:['Tantangan belum dimulai','The challenge hasn\'t started'], ci_idle_b:['Mulai timer 5 hari untuk membuka kartu check-in pertama.','Start the 5-day timer to open your first check-in card.'],
+  ci_none:['Tanpa catatan.','No note.'],
+  v_h:['Brankas & Evaluasi','Saved Vault & Review'], v_p:['Keputusan akhir untuk setiap barang, dan total uang yang tetap jadi milikmu.','The final verdict on every item, and the total that stays yours.'],
+  rv_n:['Kasus {i} dari {n}','Case {i} of {n}'], rv_q:['Masih perlu, atau cuma lapar mata?','Still needed, or just a passing craving?'],
+  rv_rel:['Lepaskan (Uang Aman!)','Release It (Money Saved!)'], rv_need:['Masih Benar-Benar Perlu','Still Truly Needed'],
+  released:['{p} masuk ke Brankas!','{p} added to your Vault!'], planned:['{x} masuk ke Daftar Beli Terencana.','{x} moved to your Planned Buy List.'],
+  rv_lock_t:['Evaluasi masih terkunci','Review is still locked'], rv_lock_b:['Evaluasi terbuka otomatis dalam {t}. Sampai saat itu, biarkan barangnya tetap di parkiran.','Review opens automatically in {t}. Until then, leave your items in the lot.'],
+  rv_lock_i:['Mulai tantangan 5 hari. Begitu selesai, setiap barang muncul di sini untuk diputuskan.','Start the 5-day challenge. When it ends, every item appears here for a verdict.'],
+  rv_lock_p:['Timer sedang dijeda. Lanjutkan tantangan untuk membuka evaluasi.','The timer is paused. Resume the challenge to unlock the review.'],
+  rv_demo:['Coba dengan Mode Demo','Try It in Demo Mode'],
+  rv_done_t:['Semua kasus ditutup','All cases closed'], rv_done_b:['Tidak ada barang yang menunggu. Total yang kamu selamatkan: {p}.','Nothing is waiting for a verdict. Your total saved: {p}.'],
+  cmp_t:['Disimpan vs. direncanakan','Saved vs. planned'], k_saved:['Total disimpan','Total saved'], k_plan:['Total rencana/dibeli','Total planned/bought'], k_s:['Dilepas','Released'], k_p:['Rencana/dibeli','Planned/bought'],
+  pct:['dari nilai barang yang kamu putuskan tetap aman di kantong.','of the value you\'ve decided on stayed in your pocket.'],
+  trg_t:['Pemicu belanja impulsif','Impulse triggers'], trg_p:['Nilai barang yang sudah diputuskan, dikelompokkan menurut pemicunya.','Value of decided items, grouped by what triggered them.'],
+  trg_top:['{x} adalah pemicu terbesarmu: {p} hampir terpakai.','{x} is your biggest trigger: {p} almost spent.'],
+  cmp_e:['Grafik akan muncul setelah kamu memutuskan barang pertama.','Charts appear once you decide on your first item.'],
+  vault_t:['Brankas','Saved Vault'], vault_e:['Belum ada barang yang dilepas.','No released items yet.'], plan_t:['Daftar Beli Terencana','Planned Buy List'], plan_e:['Belum ada pembelian terencana.','No planned purchases yet.'],
+  undo:['Putuskan ulang','Decide again'], undo_x:['Putuskan ulang {x}','Decide again on {x}'], undone:['{x} kembali ke antrean evaluasi.','{x} is back in the review queue.'], mark_b:['Tandai dibeli','Mark bought'], bought:['Sudah dibeli','Bought'],
+  s_h:['Setelan & Profil','Settings & Profile'],
+  s_prof:['Profil detektif','Detective profile'], s_alias:['Nama alias detektif','Detective alias'], s_av:['Pilih avatar rubah','Choose a fox avatar'],
+  a_deer:['Rubah Deerstalker','Deerstalker Fox'], a_deer2:['Detektif klasik','Classic detective'], a_glass:['Rubah Kacamata','Smart Glasses Fox'], a_glass2:['Si analitis','Analytical sleuth'], a_coat:['Rubah Jas Hujan','Trench Coat Fox'], a_coat2:['Penyelidik hari hujan','Rainy-day investigator'], a_mag:['Rubah Kaca Pembesar','Magnifier Fox'], a_mag2:['Pencari petunjuk','Clue finder'], a_lock:['Rubah Penjaga Gembok','Padlock Guardian Fox'], a_lock2:['Penjaga brankas','Vault keeper'],
+  s_app:['Tampilan & bahasa','Display & language'], s_dark:['Mode gelap','Dark mode'], s_dark_b:['Lebih nyaman untuk malam hari.','Easier on the eyes at night.'], s_lang_b:['Seluruh aplikasi langsung berganti.','The whole app switches instantly.'],
+  s_tour:['Tur singkat','Mini-tour'], s_tour_b:['Ulangi panduan 4 langkah bersama Detektif Rubah.','Replay the 4-step guide with Detective Fox.'], s_tour_go:['Ulangi Tur','Replay Mini-Tour'],
+  s_data:['Data & cadangan','Data & backup'], s_data_b:['Data hanya tersimpan di browser ini. Ekspor secara berkala supaya tidak hilang.','Your data lives only in this browser. Export it now and then to keep it safe.'],
+  s_exp:['Ekspor Data (JSON)','Export Data (JSON)'], s_imp:['Impor Data (JSON)','Import Data (JSON)'],
+  s_demo_t:['Demo & pengujian','Demo & testing'], s_ff:['Mode Demo: lompat 5 hari','Demo Mode: fast-forward 5 days'], s_ff_b:['Langsung buka evaluasi hari ke-5. Saat dimatikan, timer dan barang yang diputuskan selama demo kembali seperti semula.','Opens the day-5 review right away. Turn it off and the timer, plus any items decided during the demo, go back to how they were.'],
+  s_load:['Data contoh','Sample data'], s_load_b:['Isi aplikasi dengan contoh tantangan yang sedang berjalan.','Fill the app with an example challenge on day 3.'], s_load_go:['Muat Data Contoh','Load Demo Data'],
+  s_reset_t:['Mulai ulang','Start over'], s_reset:['Ulang tantangan','Reset challenge'], s_reset_b:['Timer dan check-in kembali ke nol. Barang tetap ada.','Timer and check-ins go back to zero. Your items stay.'], s_clear:['Hapus semua data','Clear all data'], s_clear_b:['Semua barang, check-in, dan profil dihapus.','Removes every item, check-in and your profile.'],
+  c_reset_t:['Ulang tantangan ini?','Reset this challenge?'], c_reset_b:['Timer kembali ke 5 hari dan semua check-in tantangan ini dihapus. Barang di parkiran tetap aman.','The timer goes back to 5 days and this challenge\'s check-ins are erased. Your parked items stay safe.'], c_reset_go:['Ulang Tantangan','Reset Challenge'], reset_ok:['Tantangan diulang dari awal.','Challenge reset.'],
+  c_clear_t:['Hapus semua data?','Clear all data?'], c_clear_b:['Tindakan ini tidak bisa dibatalkan. Ekspor dulu kalau kamu ingin menyimpan cadangan.','This can\'t be undone. Export first if you want to keep a backup.'], c_clear_go:['Hapus Semua','Clear Everything'], clear_ok:['Semua data dihapus.','All data cleared.'],
+  c_load_t:['Ganti dengan data contoh?','Replace with sample data?'], c_load_b:['Tantangan, barang, dan check-in yang ada sekarang akan diganti. Ekspor dulu kalau masih dibutuhkan.','Your current challenge, items and check-ins will be replaced. Export first if you still need them.'], load_ok:['Data contoh dimuat.','Sample data loaded.'],
+  c_imp_t:['Ganti data dengan cadangan ini?','Replace your data with this backup?'], c_imp_b:['Cadangan berisi {n} barang. Data yang ada sekarang akan ditimpa.','The backup contains {n} items. Your current data will be overwritten.'], c_imp_go:['Impor Cadangan','Import Backup'], imp_ok:['Cadangan berhasil diimpor.','Backup imported.'],
+  imp_bad:['File ini bukan cadangan CartLock yang valid. Data kamu tidak berubah.','This file isn\'t a valid CartLock backup. Your data hasn\'t changed.'], imp_new:['Cadangan ini dibuat oleh versi CartLock yang lebih baru. Muat ulang halaman lalu coba lagi.','This backup was made by a newer CartLock version. Reload the page and try again.'], exp_ok:['Cadangan diunduh.','Backup downloaded.'],
+  demo_on_ok:['Mode demo aktif. Evaluasi terbuka.','Demo mode on. Review unlocked.'], demo_off_ok:['Mode demo mati. Timer dikembalikan.','Demo mode off. Timer restored.'],
+  started:['Tantangan dimulai. Keranjang terkunci!','Challenge started. Cart locked!'], finished:['5 hari selesai! Evaluasi sudah terbuka.','5 days complete! Your review is unlocked.'],
+  save_fail:['Browser menolak menyimpan data. Perubahan akan hilang saat halaman ditutup.','Your browser refused to save. Changes will be lost when you close this page.'],
+  tour_n:['Langkah {i} dari 4','Step {i} of 4'], skip_t:['Lewati','Skip'], back:['Kembali','Back'], next:['Lanjut','Next'], finish:['Selesai','Finish'],
+  t1:['Selamat datang, Detektif!','Welcome, Detective!'], t1b:['Misimu: kunci keranjang selama 5 hari dan kalahkan flash sale. Timer ini menghitung sisa waktunya.','Your mission: lock the cart for 5 days and beat the flash sales. This timer counts down what\'s left.'],
+  t2:['Parkir dulu, jangan checkout','Park it, don\'t check out'], t2b:['Ada barang menggoda? Ketuk tombol ini, catat harga dan pemicunya, lalu biarkan terkunci di parkiran.','Something tempting? Tap this button, log the price and trigger, and let it sit locked in the lot.'],
+  t3:['Satu tombol untuk semua','One button for everything'], t3b:['Ketuk tombol melayang ini untuk pindah halaman dengan satu jempol.','Tap this floating button to move between sections with one thumb.'],
+  t3d:['Di layar lebar, semua bagian ada di sini. Di ponsel, menu ini jadi tombol melayang di pojok kanan bawah.','On wide screens, every section is up here. On your phone, this becomes a floating button in the bottom-right corner.'],
+  t4:['Isi Brankasmu','Fill your Vault'], t4b:['Setelah 5 hari, periksa tiap barang. Yang kamu lepas akan menambah total uang terselamatkan di sini.','After 5 days, review each item. Everything you release adds to the money saved total here.'],
+  footer:['Data kamu tersimpan di perangkat ini saja.','Your data stays on this device only.'],
+  /* sample content */
+  x_kb:['Keyboard mekanik','Mechanical keyboard'], x_kb_n:['Keyboard lama masih berfungsi.','My old keyboard still works.'],
+  x_lip:['Lip tint warna baru','Lip tint in a new shade'], x_lip_n:['Muncul terus di FYP.','It keeps showing up on my feed.'],
+  x_shoe:['Sepatu lari','Running shoes'], x_shoe_n:['Sol yang lama sudah tipis.','The soles on my old pair are worn thin.'],
+  x_lamp:['Lampu tidur proyektor','Projector night lamp'], x_lamp_n:['Scroll jam 1 pagi.','Scrolling at 1 a.m.'],
+  x_ear:['Earbuds edisi terbatas','Limited-edition earbuds'], x_ear_n:['Diskon tinggal 20 menit, katanya.','Only 20 minutes left, they said.'],
+  x_jkt:['Jaket denim','Denim jacket'], x_mug:['Set mug estetik','Aesthetic mug set'], x_bag:['Tas ransel kerja','Work backpack'],
+  x_c1:['Notifikasi promo saya matikan. Lebih tenang.','Muted promo notifications. Much calmer.'], x_c2:['Sempat buka karena voucher, tapi langsung ditutup.','Opened it for a voucher, then closed it right away.']
+};
+const L = () => S.settings.lang === 'en' ? 1 : 0;
+const t = (k, v) => { let s = TR[k][L()]; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
+const tn = (k, n, v) => t(n === 1 && TR[k + '1'] ? k + '1' : k, { n, ...v });
+const loc = () => L() ? 'en-GB' : 'id-ID';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = n => Math.round(n).toLocaleString(L() ? 'en-US' : 'id-ID');
+const rp = n => 'Rp' + num(n);
+const fdate = ms => new Date(ms).toLocaleDateString(loc(), { day: 'numeric', month: 'short' });
+const fdt = ms => new Date(ms).toLocaleString(loc(), { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+/* =====================================================================
+   2. ICONS & FOX ILLUSTRATIONS (all inline SVG)
+   ===================================================================== */
+const P = {
+  dashboard:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2h5"/>',
+  parking:'<rect x="4" y="10.5" width="16" height="10.5" rx="3"/><path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3M12 14.5v2.5"/>',
+  checkin:'<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M8.5 13.5l2.5 2.5 4.5-4.5"/>',
+  vault:'<rect x="3" y="4" width="18" height="15" rx="3"/><circle cx="12" cy="11.5" r="3.5"/><path d="M12 8v1.5M12 13.5V15M8.5 11.5H10M14 11.5h1.5M7 19v2M17 19v2"/>',
+  settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  edit:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>', trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',
+  flash:'<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>', bored:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+  promo:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>', social:'<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M12 13.5s-2.6-1.5-2.6-3.2a1.4 1.4 0 0 1 2.6-.7 1.4 1.4 0 0 1 2.6.7c0 1.7-2.6 3.2-2.6 3.2zM11 18.5h2"/>',
+  need:'<path d="M12 3l7.5 3v5.5c0 4.5-3 7.7-7.5 9.5-4.5-1.8-7.5-5-7.5-9.5V6zM8.8 12l2.3 2.3 4.2-4.4"/>',
+  shop:'<path d="M5 8h14l1 12.5H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/>', link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
+  play:'<path d="M8 5l11 7-11 7z"/>', pause:'<path d="M9 5v14M15 5v14"/>', reset:'<path d="M4.5 9.5A8 8 0 1 1 4 13M4 4.5v5h5"/>', undo:'<path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-4"/>',
+  down:'<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>', up:'<path d="M12 15.5V4M7.5 8.5L12 4l4.5 4.5M5 20h14"/>', arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>', ff:'<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const PAW = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><ellipse cx="12" cy="16.5" rx="5" ry="4.2"/><ellipse cx="5.2" cy="11.5" rx="2" ry="2.7"/><ellipse cx="9.5" cy="7.3" rx="2" ry="2.8"/><ellipse cx="14.5" cy="7.3" rx="2" ry="2.8"/><ellipse cx="18.8" cy="11.5" rx="2" ry="2.7"/></svg>';
+
+const C = { fur:'#F28C4B', furD:'#DD6F2E', cream:'#FFF4E4', dark:'#4A2C20', ear:'#6B3A26', hat:'#8B5E3F', hatD:'#6E472E', coat:'#CB935F', coatD:'#B07A49', paw:'#5B3526' };
+const lockArt = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-13 2v-13a13 13 0 0 1 26 0V2" fill="none" stroke="#7C8796" stroke-width="7"/><rect x="-23" y="0" width="46" height="37" rx="9" fill="#F5C242"/><path d="M-23 27v1a9 9 0 0 0 9 9h28a9 9 0 0 0 9-9v-1z" fill="#E0A51E"/><circle cx="0" cy="14" r="5" fill="#5A3A10"/><path d="M-2.5 15h5l1.5 11h-8z" fill="#5A3A10"/></g>`;
+const lens = (x, y, r, a = 130) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), q = r + 4, e = r * 2.05;
+  return `<path d="M${x + q * c} ${y + q * s}L${x + e * c} ${y + e * s}" stroke="#4A4048" stroke-width="${r * .34}" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${r}" fill="#F2FAFE" stroke="#4A4048" stroke-width="${r * .24}"/><circle cx="${x + 1}" cy="${y + 1}" r="${r * .56}" fill="#3B2A26"/><circle cx="${x + r * .22}" cy="${y - r * .2}" r="${r * .19}" fill="#fff"/><path d="M${x - r * .68} ${y - r * .1}a${r * .7} ${r * .7} 0 0 1 ${r * .45} -${r * .55}" stroke="#BFE0F3" stroke-width="${r * .13}" fill="none" stroke-linecap="round"/>`; };
+/* Fox head on a 200 x 180 grid */
+function head({ hat = 0, glasses = 0, hood = 0, left = 'open', right = 'open', mouth = 'smile', mag = 0 } = {}) {
+  const ear = `<path d="M34 92C14 62 12 26 24 8c26 8 50 32 58 60z" fill="${C.fur}"/><path d="M38 72C27 54 25 34 30 24c15 7 29 22 35 38z" fill="${C.ear}"/>`;
+  const eye = (x, k) => k === 'open' ? `<ellipse cx="${x}" cy="104" rx="9" ry="11.5" fill="#3B2A26"/><circle cx="${x + 3}" cy="99.5" r="3.4" fill="#fff"/><circle cx="${x - 3}" cy="108" r="1.6" fill="#fff"/>` : `<path d="M${x - 12} 107q12 -13 24 0" stroke="#3B2A26" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  return `${hood ? '<path d="M100 2C46 2 10 50 12 108c1 36 30 66 88 66s87-30 88-66C190 50 154 2 100 2z" fill="#EAB308"/>' : ''}
+  ${hood ? '' : ear + `<g transform="translate(200 0) scale(-1 1)">${ear}</g>`}
+  <path d="M100 42c44 0 70 26 74 62 10 5 17 13 17 22-20 4-34 40-91 40S29 130 9 126c0-9 7-17 17-22 4-36 30-62 74-62z" fill="${C.fur}"/>
+  <path d="M100 166c-57 0-71-36-91-40 24-14 48-16 62-9 13 6 22 2 29-13 7 15 16 19 29 13 14-7 38-5 62 9-20 4-34 40-91 40z" fill="${C.cream}"/>
+  <ellipse cx="44" cy="128" rx="11" ry="6.5" fill="#F9C3A0"/><ellipse cx="156" cy="128" rx="11" ry="6.5" fill="#F9C3A0"/>
+  ${hat ? '' : `<path d="M58 80q9 -7 18 -3M142 80q-9 -7 -18 -3" stroke="${C.furD}" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+  ${hat ? '' : `<path d="M100 42c-4 8-3 14 0 20 3-6 4-12 0-20z" fill="${C.furD}"/>`}
+  ${eye(66, left)}${eye(134, right)}
+  ${mouth === 'open' ? '<path d="M84 136q16 6 32 0c0 14-6 20-16 20s-16-6-16-20z" fill="#7A2E22"/><path d="M91 151q9 -7 18 0-3 5-9 5t-9-5z" fill="#F0857A"/>' : '<path d="M100 130v6M83 137q9 10 17 0 8 10 17 0" stroke="#3B2A26" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
+  <path d="M89 122q11 -6 22 0 2 8-11 11-13-3-11-11z" fill="#3B2A26"/>
+  ${glasses ? '<g fill="#DCEEF8" fill-opacity=".45" stroke="#1E293B" stroke-width="6"><circle cx="66" cy="104" r="23"/><circle cx="134" cy="104" r="23"/></g><path d="M89 102q11 -8 22 0M43 100l-16 -5M157 100l16 -5" stroke="#1E293B" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M52 98q4 -8 11 -9M120 98q4 -8 11 -9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>' : ''}
+  ${hat ? `<path d="M46 72C42 32 68 10 100 10s58 22 54 62c-30-12-78-12-108 0z" fill="${C.hat}"/><path d="M100 10v52M72 17c-9 14-12 30-12 49M128 17c9 14 12 30 12 49" stroke="${C.hatD}" stroke-width="3" fill="none"/><path d="M47 52q53 -18 106 0" stroke="${C.hatD}" stroke-width="3" fill="none"/>
+    <path d="M100 14c-8-12-24-13-25-5s14 11 25 5zM100 14c8-12 24-13 25-5s-14 11-25 5z" fill="${C.hatD}"/><circle cx="100" cy="12" r="6" fill="#A9744E"/>
+    <path d="M34 80c14-24 118-24 132 0 2 8-6 10-14 7-30-11-74-11-104 0-8 3-16 1-14-7z" fill="${C.hatD}"/><path d="M42 76c18-16 98-16 116 0" stroke="#A9744E" stroke-width="3" fill="none" stroke-linecap="round"/>` : ''}
+  ${mag ? lens(66, 106, 31, 128) : ''}`;
+}
+/* Five avatar badges */
+const AV = ['deer', 'glass', 'coat', 'mag', 'lock'];
+function avatar(id, cls = 'fx') {
+  const bg = { deer:'#DCEEF8', glass:'#FDF1CF', coat:'#C3DDEE', mag:'#E2F0E0', lock:'#FDE3D0' }[id];
+  const inner = {
+    deer: `<g transform="translate(20 28) scale(.8)">${head({ hat: 1, right: 'wink' })}</g>`,
+    glass: `<g transform="translate(20 30) scale(.8)">${head({ glasses: 1 })}</g>`,
+    coat: `<g stroke="#4A90D9" stroke-width="6" stroke-linecap="round"><path d="M28 62l-5 14M172 62l-5 14M52 26l-4 12M152 22l-4 12"/></g><path d="M40 200c2-34 22-50 60-50s58 16 60 50z" fill="${C.coat}"/><g transform="translate(27 30) scale(.73)">${head({ hood: 1, left: 'wink', right: 'wink' })}</g><path d="M62 146l38 34 38-34 14 18-36 36H84l-36-36z" fill="${C.coatD}"/><circle cx="100" cy="188" r="5" fill="#5B3526"/>`,
+    mag: `<g transform="translate(20 30) scale(.8)">${head({ mag: 1, right: 'wink' })}</g>`,
+    lock: `<g transform="translate(20 14) scale(.8)">${head({ left: 'wink', right: 'wink', mouth: 'smile' })}</g><ellipse cx="66" cy="170" rx="15" ry="13" fill="${C.paw}"/><ellipse cx="134" cy="170" rx="15" ry="13" fill="${C.paw}"/>${lockArt(100, 152, 1.15)}`
+  }[id];
+  return `<svg class="${cls}" viewBox="0 0 200 200" style="border-radius:50%;overflow:hidden" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="${bg}"/>${inner}</svg>`;
+}
+/* Full-body Detective Fox on a 320 x 360 grid */
+function fox(pose) {
+  const happy = pose === 'lock';
+  return `<g class="foxy">
+  <path d="M214 322c50 14 104-20 98-90-3-28-20-44-34-42 10 26-4 52-58 62z" fill="${C.fur}"/><path d="M312 232c-3-28-20-44-34-42 5 13 4 26-5 38 14-8 28-6 39 4z" fill="${C.cream}"/>
+  <path d="M112 318h40v28q0 8-8 8h-30q-10 0-8-12zM168 318h40l6 24q2 12-8 12h-30q-8 0-8-8z" fill="${C.paw}"/>
+  <path d="M116 170c-24 20-34 84-36 150 0 8 6 12 14 12h132c8 0 14-4 14-12-2-66-12-130-36-150z" fill="${C.coat}"/>
+  <path d="M132 168l28 64 28-64z" fill="${C.cream}"/><path d="M152 176h16l-4 12 8 30-12 16-12-16 8-30z" fill="${C.paw}"/>
+  <path d="M128 164l-20 22 18 26 12-6 22 32zM192 164l20 22-18 26-12-6-22 32z" fill="${C.coatD}"/>
+  <path d="M160 238v94" stroke="${C.coatD}" stroke-width="3"/><path d="M84 270h152l2 14H82z" fill="${C.hatD}"/><rect x="149" y="266" width="22" height="22" rx="4" fill="#F5C242"/><rect x="155" y="272" width="10" height="10" rx="2" fill="${C.hatD}"/>
+  <g fill="${C.hatD}"><circle cx="142" cy="252" r="4"/><circle cx="142" cy="304" r="4"/><circle cx="178" cy="304" r="4"/></g>
+  <path d="M212 200c18 20 24 44 12 72" stroke="${C.coatD}" stroke-width="27" stroke-linecap="round" fill="none"/>
+  <g transform="translate(60 8)">${head({ hat: 1, left: happy ? 'wink' : 'open', right: 'wink', mouth: happy ? 'open' : 'smile' })}</g>
+  ${happy ? `<path d="M110 212L64 222 42 186" stroke="${C.coat}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${lockArt(36, 122, 1.25)}<circle cx="38" cy="172" r="16" fill="${C.paw}"/>`
+    : `${lens(122, 116, 38, 126)}<path d="M112 222L80 236 74 202" stroke="${C.coat}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="76" cy="184" r="16" fill="${C.paw}"/>`}
+  </g>`;
+}
+const cart = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4 8h20l20 84h84" fill="none" stroke="#5B6675" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 26h112l-14 50H40z" fill="#EEF5FA" stroke="#5B6675" stroke-width="7" stroke-linejoin="round"/><path d="M34 43h101M38 59h93M62 28l6 46M88 28v46M114 28l-6 46" stroke="#9AA7B6" stroke-width="4"/><circle cx="56" cy="110" r="10" fill="#4A4048"/><circle cx="116" cy="110" r="10" fill="#4A4048"/></g>`;
+const bldg = (x, w, h, c, base = 300) => { let s = `<rect class="${c}" x="${x}" y="${base - h}" width="${w}" height="${h}" rx="5"/>`; for (let yy = base - h + 14; yy < base - 24; yy += 24) for (let xx = x + 10; xx + 8 <= x + w - 8; xx += 18) s += `<rect class="win" x="${xx}" y="${yy}" width="8" height="11" rx="2"/>`; return s; };
+const heroArt = pose => `<svg viewBox="0 0 580 330" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <path class="cloud" d="M34 92a17 17 0 0 1 17-17 24 24 0 0 1 45-5 19 19 0 0 1 27 22z"/><path class="cloud" d="M500 66a13 13 0 0 1 13-13 19 19 0 0 1 35-4 15 15 0 0 1 21 17z"/>
+  ${bldg(60, 48, 150, 'sk1')}${bldg(104, 56, 205, 'sk2')}${bldg(168, 44, 130, 'sk1')}${bldg(214, 52, 235, 'sk1')}${bldg(440, 54, 190, 'sk2')}${bldg(492, 62, 140, 'sk1')}
+  <ellipse class="hill" cx="36" cy="312" rx="92" ry="52"/><ellipse class="hill" cx="545" cy="314" rx="86" ry="46"/>
+  <path class="ground" d="M-900 320C-500 318-100 300 290 298S700 306 1200 312V420H-900z"/>
+  ${pose === 'lock' ? '' : cart(92, 190, .98) + lockArt(184, 216, .95)}
+  <path class="spark" d="M222 62l10 20M198 88l18 10M250 48l2 16"/>
+  <g transform="translate(246 2) scale(.9)">${fox(pose)}</g></svg>`;
+const vaultArt = '<svg class="art" viewBox="0 0 66 66" aria-hidden="true"><path d="M14 54h10v8H14zM42 54h10v8H42z" fill="#3C5B44"/><rect x="4" y="6" width="58" height="50" rx="12" fill="#7CB37B"/><rect x="11" y="13" width="44" height="36" rx="7" fill="#E6F3E4"/><circle cx="33" cy="31" r="12" fill="#F5C242"/><path d="M33 22v18M24 31h18" stroke="#7A5200" stroke-width="3.5" stroke-linecap="round"/><circle cx="33" cy="31" r="4" fill="#7A5200"/></svg>';
+const padArt = `<svg class="art" viewBox="0 0 66 66" aria-hidden="true">${lockArt(33, 28, .97)}</svg>`;
+const cartArt = `<svg viewBox="0 0 150 128" aria-hidden="true">${cart(4, 4, 1)}</svg>`;
+const doneArt = '<svg viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="28" fill="#7CB37B"/><path d="M21 34l9 9 16-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* =====================================================================
+   3. STATE (localStorage, schemaVersion, validation)
+   ===================================================================== */
+const KEY = 'cartlock:v1', SCHEMA = 1, DAY = 864e5, TOTAL = 5 * DAY;
+const PLAT = { shopee:'Shopee', tokopedia:'Tokopedia', tiktok:'TikTok Shop', lazada:'Lazada', offline:0, other:0 };
+const TRIG = ['flash', 'bored', 'promo', 'social', 'need'];
+const ROUTES = ['dashboard', 'parking', 'checkin', 'vault', 'settings'];
+const ALIAS = 'Detektif Rubah';
+const platName = p => PLAT[p] || t('p_' + p);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+const blank = () => ({
+  app: 'cartlock', schemaVersion: SCHEMA,
+  profile: { alias: ALIAS, avatar: 'deer' },
+  settings: { lang: 'id', theme: 'light', tourDone: false },
+  /* elapsed = time banked before the current run; since = when the current run began */
+  challenge: { round: 1, status: 'idle', elapsed: 0, since: null },
+  checkins: {}, items: [], sample: false,
+  demo: null /* { challenge } = real timer, kept while demo mode is on */
+});
+function sampleState(base) {
+  const s = blank(), now = Date.now();
+  s.profile = base.profile; s.settings = base.settings; s.sample = true;
+  s.challenge = { round: 2, status: 'running', elapsed: 0, since: now - 2 * DAY - 5.4 * 36e5 };
+  const it = (k, price, platform, trigger, status, round, ago, note) => ({ id: uid(), sampleKey: k, sampleNote: note || '', name: '', note: '', link: '', price, platform, trigger, status, round, createdAt: now - ago * DAY, decidedAt: status === 'locked' ? null : now - 2.6 * DAY, bought: false, demo: false });
+  s.items = [
+    it('x_ear', 489000, 'tiktok', 'flash', 'locked', 2, .2, 'x_ear_n'), it('x_kb', 875000, 'tokopedia', 'social', 'locked', 2, .9, 'x_kb_n'),
+    it('x_shoe', 640000, 'offline', 'need', 'locked', 2, 1.3, 'x_shoe_n'), it('x_lip', 79000, 'shopee', 'promo', 'locked', 2, 2, 'x_lip_n'),
+    it('x_jkt', 329000, 'shopee', 'flash', 'released', 1, 7), it('x_lamp', 145000, 'tiktok', 'bored', 'released', 1, 6.5, 'x_lamp_n'),
+    it('x_mug', 118000, 'tokopedia', 'social', 'released', 1, 6), it('x_bag', 275000, 'tokopedia', 'need', 'planned', 1, 6)
+  ];
+  s.checkins = { 1: { avoided: true, level: 3, note: '', sampleNote: 'x_c1', at: now - 2 * DAY }, 2: { avoided: false, level: 4, note: '', sampleNote: 'x_c2', at: now - DAY } };
+  return s;
+}
+/* Rebuild a trusted state from any parsed JSON; unknown or malformed values fall back to defaults. */
+function normalize(r) {
+  const o = blank(), obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '', n0 = (v, d = 0) => Number.isFinite(v) ? v : d;
+  r = obj(r); const p = obj(r.profile), g = obj(r.settings);
+  o.profile.alias = str(p.alias, 30).trim() || ALIAS;
+  if (AV.includes(p.avatar)) o.profile.avatar = p.avatar;
+  o.settings = { lang: g.lang === 'en' ? 'en' : 'id', theme: g.theme === 'dark' ? 'dark' : 'light', tourDone: g.tourDone === true };
+  const ch = c => { c = obj(c); const status = ['idle', 'running', 'paused', 'done'].includes(c.status) ? c.status : 'idle';
+    return { round: Math.max(1, Math.floor(n0(c.round, 1))), status, elapsed: status === 'done' ? TOTAL : Math.min(TOTAL, Math.max(0, n0(c.elapsed))), since: status === 'running' ? Math.min(n0(c.since, Date.now()), Date.now()) : null }; };
+  o.challenge = ch(r.challenge);
+  const ck = obj(r.checkins);
+  for (let d = 1; d <= 5; d++) { const c = ck[d]; if (c && typeof c === 'object') o.checkins[d] = { avoided: c.avoided === true, level: Math.min(5, Math.max(1, Math.round(n0(c.level, 3)))), note: str(c.note, 300), sampleNote: own(c.sampleNote), at: n0(c.at, Date.now()) }; }
+  const ids = new Set();
+  (Array.isArray(r.items) ? r.items : []).slice(0, 2000).forEach(x => {
+    x = obj(x); const sampleKey = own(x.sampleKey), name = str(x.name, 80).trim(), price = Math.round(n0(x.price));
+    if ((!name && !sampleKey) || price <= 0) return;
+    let id = str(x.id, 40).replace(/[^\w-]/g, ''); if (!id || ids.has(id)) id = uid(); ids.add(id);
+    const status = ['released', 'planned'].includes(x.status) ? x.status : 'locked';
+    o.items.push({ id, sampleKey, sampleNote: own(x.sampleNote), name, price: Math.min(price, 999999999999), platform: x.platform in PLAT ? x.platform : 'other', trigger: TRIG.includes(x.trigger) ? x.trigger : 'bored',
+      note: str(x.note, 300), link: safeUrl(str(x.link, 600)) || '', status, round: Math.max(1, Math.floor(n0(x.round, 1))), createdAt: n0(x.createdAt, Date.now()), decidedAt: status === 'locked' ? null : n0(x.decidedAt, Date.now()), bought: status === 'planned' && x.bought === true, demo: x.demo === true });
+  });
+  o.sample = r.sample === true;
+  if (r.demo && obj(r.demo).challenge) o.demo = { challenge: ch(r.demo.challenge) };
+  return o;
+}
+function own(k) { return typeof k === 'string' && k.startsWith('x_') && Object.hasOwn(TR, k) ? k : ''; }
+function safeUrl(s) { s = s.trim(); if (!s) return ''; if (!/^[a-z][a-z\d+.-]*:/i.test(s) || /^[\w.-]+:\d/.test(s)) s = 'https://' + s;
+  try { const u = new URL(s); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : null; } catch { return null; } }
+
+let S, warned = false;
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch {}
+  if (raw) { try { return normalize(JSON.parse(raw)); } catch { try { localStorage.setItem(KEY + ':corrupt', raw); } catch {} } }
+  return sampleState(blank());
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); warned = false; }
+  catch { if (!warned) { warned = true; toast(t('save_fail'), 'x'); } }
+}
+
+/* ---------- Derived values ---------- */
+const elapsed = (c = S.challenge) => c.status === 'done' ? TOTAL : Math.min(TOTAL, Math.max(0, c.elapsed + (c.status === 'running' ? Date.now() - c.since : 0)));
+const today = () => S.challenge.status === 'idle' ? 0 : Math.min(5, Math.floor(elapsed() / DAY) + 1);
+const isReady = i => i.status === 'locked' && (i.round < S.challenge.round || (i.round === S.challenge.round && S.challenge.status === 'done'));
+const by = st => S.items.filter(i => i.status === st);
+const ready = () => S.items.filter(isReady).sort((a, b) => a.createdAt - b.createdAt);
+const locked = () => S.items.filter(i => i.status === 'locked' && !isReady(i)).sort((a, b) => b.createdAt - a.createdAt);
+const sum = a => a.reduce((n, i) => n + i.price, 0);
+const nameOf = i => i.sampleKey ? t(i.sampleKey) : i.name;
+const noteOf = i => i.sampleNote ? t(i.sampleNote) : i.note;
+/* Consecutive logged days up to today; today not being logged yet doesn't break the streak. */
+function streak() { let d = today(), n = 0; if (!d) return 0; if (!S.checkins[d]) d--; while (d > 0 && S.checkins[d]) { n++; d--; } return n; }
+function parts(ms) { const s = Math.ceil(ms / 1000); return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 }; }
+function leftText() { const p = parts(TOTAL - elapsed()), u = (n, k) => { const w = t(k).toLowerCase(); return n + ' ' + (L() && n === 1 ? w.replace(/s$/, '') : w); };
+  return p.d ? u(p.d, 'days') + ' ' + u(p.h, 'hours') : p.h ? u(p.h, 'hours') + ' ' + u(p.m, 'mins') : u(Math.max(1, p.m), 'mins'); }
+
+/* =====================================================================
+   4. VIEWS
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const ui = { route: 'dashboard', day: null, editing: false, draft: null };
+const btn = (act, cls, icon, label, extra = '') => `<button type="button" class="btn ${cls}" data-act="${act}" ${extra}>${icon ? ic(icon) : ''}${label}</button>`;
+const parkBtn = (id, cls = 'y') => btn('add', cls, 'plus', t('park_cta'), `id="${id}"`);
+
+function ringSvg() {
+  let s = ''; const r = 90, gap = 6;
+  for (let i = 0; i < 5; i++) { const a0 = (-90 + i * 72 + gap) * Math.PI / 180, a1 = (-90 + (i + 1) * 72 - gap) * Math.PI / 180;
+    const d = `M${(106 + r * Math.cos(a0)).toFixed(2)} ${(106 + r * Math.sin(a0)).toFixed(2)}A${r} ${r} 0 0 1 ${(106 + r * Math.cos(a1)).toFixed(2)} ${(106 + r * Math.sin(a1)).toFixed(2)}`;
+    s += `<path class="tr" d="${d}"/><path class="pr" data-seg="${i}" pathLength="100" d="${d}"/>`; }
+  return `<svg viewBox="0 0 212 212" aria-hidden="true">${s}</svg>`;
+}
+function dayBadges(mode) {
+  const now = today();
+  return `<ul class="days">${[1, 2, 3, 4, 5].map(d => { const ok = S.checkins[d], open = d <= now, st = ok ? 'ci_ok' : open ? 'ci_open' : 'ci_locked';
+    return `<li><button type="button" class="day ${ok ? 'ok' : ''} ${d === now ? 'now' : ''}" id="day${d}" data-act="day" data-d="${d}" ${open ? '' : 'disabled'} ${mode ? `aria-pressed="${ui.day === d}"` : ''} aria-label="${t('day_n', { n: d })}, ${t(st)}"><span class="b">${ok ? ic('check') : open ? `<span style="width:22px">${PAW}</span>` : ic('parking')}</span>${t('day_n', { n: d })}</button></li>`; }).join('')}</ul>`;
+}
+const streakTag = () => { const n = streak(); return `<span class="streak">${PAW}${tn('streak', n)}</span>`; };
+const demoNote = () => S.demo ? `<div class="note sky"><p>${t('demo_note')}</p>${btn('demoOff', 'sm', '', t('demo_off'), 'id="demoOffBtn"')}</div>` : '';
+
+const V = {
+  dashboard() {
+    const c = S.challenge, st = c.status, rd = ready(), lk = by('locked'), sv = by('released');
+    const mk = st === 'running' ? 'd' + today() : st;
+    const acts = { idle: btn('start', 'y', 'play', t('start'), 'id="go"'), running: btn('pause', 'o', 'pause', t('pause'), 'id="go"') + btn('reset', 'q', 'reset', t('reset'), 'id="rs"'),
+      paused: btn('resume', 'y', 'play', t('resume'), 'id="go"') + btn('reset', 'q', 'reset', t('reset'), 'id="rs"'),
+      done: (rd.length ? btn('goto', 'y', 'arrow', t('review_now'), 'data-to="vault" id="go"') : '') + btn('start', rd.length ? 'o' : 'y', 'play', t('start_new'), 'id="rs"') }[st];
+    const info = { idle: t('t_idle'), running: t('t_run', { d: fdt(c.since - c.elapsed + TOTAL) }), paused: t('t_paused'), done: rd.length ? tn('t_done', rd.length) : t('t_done0') }[st];
+    const ci = st === 'idle' ? `<p class="muted small">${t('ci_wait')}</p>` : S.checkins[today()] ? `<p class="muted small">${t('ci_allgood')}</p>` : btn('day', 'y sm', 'checkin', t('ci_go', { n: today() }), `data-d="${today()}" id="ciGo"`);
+    const rec = [...lk].sort((a, b) => b.createdAt - a.createdAt).slice(0, 3);
+    return `${S.sample ? `<div class="note"><p>${t('sample_note')}</p>${btn('fresh', 'sm', '', t('sample_clear'), 'id="freshBtn"')}</div>` : ''}${demoNote()}
+    <section class="hero"><div class="hero-t"><p class="hi">${t('hi', { a: esc(S.profile.alias) })}</p><h1 tabindex="-1">${t('h_' + mk)}</h1><p class="msg">${t(st === 'done' && !rd.length ? 'm_done0' : 'm_' + mk)}</p>${parkBtn('parkCta')}</div><div class="hero-art">${heroArt(st === 'done' ? 'lock' : 'mag')}</div></section>
+    <div class="cols dash">
+      <section class="card timer" aria-label="${t('timer_t')}"><div class="ring ${st === 'done' ? 'done' : ''}" id="ring">${ringSvg()}<div class="ring-in">${ic(st === 'done' ? 'check' : 'parking')}<b>${st === 'idle' ? '5' : t('day_n', { n: today() })}</b><span>${st === 'idle' ? t('days').toLowerCase() : st === 'done' ? t('st_done') : st === 'paused' ? t('st_paused') : t('of5')}</span></div></div>
+        <div class="t-side"><h2>${t('timer_t')}</h2><div class="dhms" role="timer" aria-live="off">${[['d', 'days'], ['h', 'hours'], ['m', 'mins'], ['s', 'secs']].map(([k, l]) => `<div><b data-t="${k}"></b><span>${t(l)}</span></div>`).join('')}</div><p class="muted small">${info}</p><div class="row">${acts}</div></div></section>
+      <div class="money"><section class="m saved" id="savedCard"><div><p class="lab">${t('saved_lab')}</p><p class="val">${rp(sum(sv))}</p><p class="small">${tn('saved_sub', sv.length)}</p></div>${vaultArt}</section>
+        <section class="m lock"><div><p class="lab">${t('lock_lab')}</p><p class="val">${rp(sum(lk))}</p><p class="small">${tn('lock_sub', lk.length)}</p></div>${padArt}</section></div>
+    </div>
+    ${st === 'idle' ? `<section class="card"><h2 style="margin-bottom:16px">${t('how_t')}</h2><ol class="how">${[[cartArt, 1], [`<svg viewBox="0 0 66 66" aria-hidden="true">${lockArt(33, 28, .97)}</svg>`, 2], [doneArt, 3]].map(([a, n]) => `<li>${a}<div><h3>${t('how' + n)}</h3><p class="muted small">${t('how' + n + 'b')}</p></div></li>`).join('')}</ol></section>` : ''}
+    <div class="cols half">
+      <section class="card stack" style="gap:16px"><div class="between"><h2>${t('ci_t')}</h2>${streak() ? streakTag() : ''}</div>${dayBadges(0)}${ci}</section>
+      <section class="card"><div class="between"><h2>${t('recent_t')}</h2>${rec.length ? `<a class="lnk" style="display:inline-flex;align-items:center" href="#parking">${t('see_all')}</a>` : ''}</div>${rec.length ? `<ul class="list">${rec.map(i => `<li><span class="dot">${ic(i.trigger)}</span><div class="g"><b>${esc(nameOf(i))}</b><span class="muted small">${platName(i.platform)}, ${t('tr_' + i.trigger)}</span></div><span class="pr">${rp(i.price)}</span></li>`).join('')}</ul>` : `<p class="muted" style="margin-top:10px">${t('e_park_b')}</p>`}</section>
+    </div>`;
+  },
+  parking() {
+    const rd = ready(), lk = locked(), all = rd.length + lk.length;
+    return `${demoNote()}<div class="page-h"><div><h1 tabindex="-1">${t('park_h')}</h1><p>${t('park_p')}</p></div>${all ? parkBtn('parkCta') : ''}</div>
+    ${all ? `<section class="m lock"><div><p class="lab">${t('lock_lab')}</p><p class="val">${rp(sum(by('locked')))}</p><p class="small">${tn('lock_sub', all)}</p></div>${padArt}</section>` : `<section class="card empty">${avatar('lock')}<h2>${t('e_park_t')}</h2><p>${t('e_park_b')}</p>${parkBtn('parkCta')}</section>`}
+    ${rd.length ? `<section class="stack" style="gap:14px"><div class="between"><h2>${t('ready_t', { n: rd.length })}</h2>${btn('goto', 'g sm', 'arrow', t('review_now'), 'data-to="vault" id="rvGo"')}</div><ul class="items">${rd.map(itemCard).join('')}</ul></section>` : ''}
+    ${lk.length ? `<section class="stack" style="gap:14px"><h2>${t('locked_t', { n: lk.length })}</h2><ul class="items">${lk.map(itemCard).join('')}</ul></section>` : ''}`;
+  },
+  checkin() {
+    const now = today();
+    const head = `<div class="page-h"><div><h1 tabindex="-1">${t('ci_h')}</h1><p>${t('ci_p')}</p></div>${now ? streakTag() : ''}</div>`;
+    if (!now) return `${head}<section class="card empty">${avatar('glass')}<h2>${t('ci_idle_t')}</h2><p>${t('ci_idle_b')}</p>${btn('start', 'y', 'play', t('start'), 'id="go"')}</section>`;
+    if (!ui.day || ui.day > now) ui.day = now;
+    const d = ui.day, c = S.checkins[d], showForm = !c || ui.editing;
+    if (showForm && (!ui.draft || ui.draft.d !== d)) ui.draft = c ? { d, avoided: c.avoided, level: c.level, note: c.sampleNote ? t(c.sampleNote) : c.note } : { d, avoided: null, level: 3, note: '' };
+    const f = ui.draft;
+    return `${demoNote()}${head}<section class="card">${dayBadges(1)}</section>
+    <section class="card">${showForm ? `<form id="ciForm" class="stack" novalidate><h2>${t('ci_day_t', { n: d })}</h2>
+      <fieldset class="f"><legend>${t('ci_q', { w: d === now && S.challenge.status === 'running' ? t('w_today') : t('w_day', { n: d }) })}</legend><div class="two" style="margin-top:8px"><label class="pick"><input type="radio" name="av" value="1" id="ciY" ${f.avoided === true ? 'checked' : ''}><span>${ic('parking')}${t('ci_yes')}</span></label><label class="pick alt"><input type="radio" name="av" value="0" id="ciN" ${f.avoided === false ? 'checked' : ''}><span>${ic('social')}${t('ci_no')}</span></label></div><p class="err" id="ciErr" role="alert"></p></fieldset>
+      <div class="f"><div class="between"><label class="lbl" for="lvl">${t('ci_level')}</label><output class="badge" id="lvlO" for="lvl">${f.level}: ${t('l' + f.level)}</output></div><input type="range" id="lvl" min="1" max="5" step="1" value="${f.level}" aria-valuetext="${f.level}: ${t('l' + f.level)}"><div class="scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
+      <div class="f"><label for="ciNote">${t('ci_note')}</label><textarea class="in" id="ciNote" maxlength="300" placeholder="${t('ci_note_ph')}">${esc(f.note)}</textarea></div>
+      <div class="row"><button class="btn y" id="ciSave">${ic('check')}${t('ci_save')}</button>${c ? btn('ciCancel', 'q', '', t('cancel')) : ''}</div></form>`
+      : `<div class="stack" style="gap:14px"><div class="between"><h2>${t('ci_day_t', { n: d })}</h2>${btn('ciEdit', 'q sm', 'edit', t('ci_edit'), 'id="ciEdit"')}</div><div class="row"><span class="badge ${c.avoided ? 'ok' : ''}">${ic(c.avoided ? 'parking' : 'social')}${t(c.avoided ? 'ci_yes' : 'ci_no')}</span><span class="badge">${t('ci_level')} ${c.level}: ${t('l' + c.level)}</span></div><p style="overflow-wrap:anywhere">${esc(c.sampleNote ? t(c.sampleNote) : c.note) || `<span class="muted">${t('ci_none')}</span>`}</p></div>`}</section>`;
+  },
+  vault() {
+    const rd = ready(), sv = by('released').sort((a, b) => b.decidedAt - a.decidedAt), pl = by('planned').sort((a, b) => b.decidedAt - a.decidedAt), lk = locked(), st = S.challenge.status;
+    const nDone = S.items.filter(i => i.status !== 'locked' && i.round === S.challenge.round).length, n = nDone + rd.length;
+    let top;
+    if (rd.length) { const i = rd[0];
+      top = `<section class="review" aria-label="${t('v_h')}"><div class="stack" style="gap:16px"><div class="between"><h2>${t('rv_n', { i: nDone + 1, n })}</h2></div><div class="prog" aria-hidden="true">${n <= 20 ? Array.from({ length: n }, (_, k) => `<i class="${k < nDone ? 'on' : ''}"></i>`).join('') : ''}</div>
+      <div class="case"><div class="row"><span class="badge ok">${ic('check')}${t('b_ready')}</span></div><h3 style="font-size:1.5rem;overflow-wrap:anywhere">${esc(nameOf(i))}</h3><p class="price">${rp(i.price)}</p>${tags(i)}${noteLink(i)}</div>
+      <p><b>${t('rv_q')}</b></p><div class="decide">${btn('release', 'g', 'vault', t('rv_rel'), `data-id="${i.id}" id="dRel"`)}${btn('plan', 'o', 'need', t('rv_need'), `data-id="${i.id}" id="dPlan"`)}</div></div><div class="foxside"><svg viewBox="0 0 320 352" aria-hidden="true">${fox('mag')}</svg></div></section>`;
+    } else if (st === 'done') top = `<section class="card empty">${avatar('lock')}<h2>${t('rv_done_t')}</h2><p>${t('rv_done_b', { p: rp(sum(sv)) })}</p>${btn('start', 'y', 'play', t('start_new'), 'id="go"')}</section>`;
+    else top = `<section class="card empty">${avatar('mag')}<h2>${t('rv_lock_t')}</h2><p id="rvLeft">${st === 'idle' ? t('rv_lock_i') : st === 'paused' ? t('rv_lock_p') : t('rv_lock_b', { t: leftText() })}</p><div class="row" style="justify-content:center">${st === 'idle' ? btn('start', 'y', 'play', t('start'), 'id="go"') : st === 'paused' ? btn('resume', 'y', 'play', t('resume'), 'id="go"') : ''}${lk.length ? btn('demoOn', 'o', 'ff', t('rv_demo'), 'id="demoTry"') : ''}</div></section>`;
+    return `${demoNote()}<div class="page-h"><div><h1 tabindex="-1">${t('v_h')}</h1><p>${t('v_p')}</p></div></div>${top}${charts(sv, pl)}
+    <div class="cols half"><section class="card"><div class="between"><h2>${t('vault_t')}</h2><b>${rp(sum(sv))}</b></div>${sv.length ? `<ul class="list wrap">${sv.map(decided).join('')}</ul>` : `<p class="muted" style="margin-top:8px">${t('vault_e')}</p>`}</section>
+    <section class="card"><div class="between"><h2>${t('plan_t')}</h2><b>${rp(sum(pl))}</b></div>${pl.length ? `<ul class="list wrap plan">${pl.map(decided).join('')}</ul>` : `<p class="muted" style="margin-top:8px">${t('plan_e')}</p>`}</section></div>`;
+  },
+  settings() {
+    const s = S.settings, sw = (id, act, on, lab) => `<input type="checkbox" role="switch" class="sw" id="${id}" data-chg="${act}" ${on ? 'checked' : ''} aria-label="${lab}">`;
+    return `<div class="page-h"><h1 tabindex="-1">${t('s_h')}</h1></div>
+    <section class="card stack"><h2>${t('s_prof')}</h2><div class="f" style="max-width:420px"><label for="alias">${t('s_alias')}</label><input class="in" id="alias" maxlength="30" autocomplete="nickname" value="${esc(S.profile.alias)}" placeholder="${ALIAS}"></div>
+      <fieldset class="f"><legend>${t('s_av')}</legend><div class="avs">${AV.map(a => `<label><input type="radio" name="avatar" id="av-${a}" value="${a}" data-chg="avatar" ${S.profile.avatar === a ? 'checked' : ''}><span class="a">${avatar(a)}<span>${t('a_' + a)}<small>${t('a_' + a + '2')}</small></span></span></label>`).join('')}</div></fieldset></section>
+    <div class="cols half"><div class="stack">
+      <section class="card"><h2>${t('s_app')}</h2><div class="set"><div><b>${t('lang_label')}</b><p class="muted small">${t('s_lang_b')}</p></div>${langSw('s')}</div><div class="set"><div><b>${t('s_dark')}</b><p class="muted small">${t('s_dark_b')}</p></div>${sw('darkSw', 'theme', s.theme === 'dark', t('s_dark'))}</div>
+      <div class="set brk"><div><b>${t('s_tour')}</b><p class="muted small">${t('s_tour_b')}</p></div>${btn('tour', 'o sm', 'play', t('s_tour_go'), 'id="tourGo"')}</div></section>
+      <section class="card"><h2>${t('s_demo_t')}</h2><div class="set"><div><b>${t('s_ff')}</b><p class="muted small">${t('s_ff_b')}</p></div>${sw('demoSw', 'demo', !!S.demo, t('s_ff'))}</div><div class="set brk"><div><b>${t('s_load')}</b><p class="muted small">${t('s_load_b')}</p></div>${btn('loadDemo', 'o sm', '', t('s_load_go'), 'id="loadDemo"')}</div></section></div>
+    <div class="stack"><section class="card"><h2>${t('s_data')}</h2><p class="muted small" style="margin:6px 0 16px">${t('s_data_b')}</p><div class="stack" style="gap:10px">${btn('export', 'y', 'down', t('s_exp'), 'id="exp"')}${btn('import', 'o', 'up', t('s_imp'), 'id="imp"')}</div></section>
+      <section class="card"><h2>${t('s_reset_t')}</h2><div class="set brk"><div><b>${t('s_reset')}</b><p class="muted small">${t('s_reset_b')}</p></div>${btn('reset', 'q sm', 'reset', t('reset'), `id="rs" ${S.challenge.status === 'idle' ? 'disabled' : ''}`)}</div><div class="set brk"><div><b>${t('s_clear')}</b><p class="muted small">${t('s_clear_b')}</p></div>${btn('clear', 'p sm', 'trash', t('del'), `id="clr" aria-label="${t('s_clear')}"`)}</div></section></div></div>
+    <p class="muted small" style="text-align:center">${t('footer')}</p>`;
+  }
+};
+const tags = i => `<p class="tags"><span>${ic('shop')}${platName(i.platform)}</span><span>${ic(i.trigger)}${t('tr_' + i.trigger)}</span><span>${ic('checkin')}${t('parked_on', { d: fdate(i.createdAt) })}</span></p>`;
+const noteLink = i => (noteOf(i) ? `<p class="n">${esc(noteOf(i))}</p>` : '') + (i.link ? `<a class="small" style="display:inline-flex;gap:6px;align-items:center;font-weight:700;min-height:32px;justify-self:start" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${ic('link')}${t('open_link')}</a>` : '');
+function lockText(i) { const s = S.challenge.status; return isReady(i) ? t('b_ready') : i.round > S.challenge.round ? t('b_next') : s === 'idle' ? t('b_idle') : s === 'paused' ? t('b_paused') : t('b_left', { t: leftText() }); }
+function itemCard(i) { const r = isReady(i), x = esc(nameOf(i));
+  return `<li><article class="card item"><div class="hd"><span class="badge ${r ? 'ok' : ''}">${ic(r ? 'check' : 'parking')}<span ${!r && i.round === S.challenge.round && S.challenge.status === 'running' ? 'data-left' : ''}>${lockText(i)}</span></span>${r ? '' : `<div><button class="ico" data-act="edit" data-id="${i.id}" id="e-${i.id}" aria-label="${t('edit_x', { x })}" title="${t('edit')}">${ic('edit')}</button><button class="ico" data-act="del" data-id="${i.id}" id="x-${i.id}" aria-label="${t('del_x', { x })}" title="${t('del')}">${ic('trash')}</button></div>`}</div><h3>${x}</h3><p class="price">${rp(i.price)}</p>${tags(i)}${noteLink(i)}</article></li>`; }
+function decided(i) { const r = i.status === 'released', x = esc(nameOf(i)), bl = t(i.bought ? 'bought' : 'mark_b');
+  return `<li class="${i.bought ? 'bought' : ''}"><span class="dot ${r ? 'g1' : 'o1'}">${ic(r ? 'vault' : 'need')}</span><div class="g"><b>${x}</b><span class="muted small">${t('tr_' + i.trigger)}, ${fdate(i.decidedAt)}</span></div><span class="pr">${rp(i.price)}</span><div class="acts">${r ? '<span></span>' : `<button class="btn q sm" style="padding-inline:12px" data-act="bought" data-id="${i.id}" id="b-${i.id}" aria-pressed="${i.bought}" aria-label="${bl}: ${x}">${i.bought ? ic('check') : ''}${bl}</button>`}<span style="display:flex"><button class="ico" data-act="undo" data-id="${i.id}" id="u-${i.id}" aria-label="${t('undo_x', { x })}" title="${t('undo')}">${ic('undo')}</button><button class="ico" data-act="del" data-id="${i.id}" id="x-${i.id}" aria-label="${t('del_x', { x })}" title="${t('del')}">${ic('trash')}</button></span></div></li>`; }
+function charts(sv, pl) {
+  if (!sv.length && !pl.length) return `<section class="card"><h2>${t('cmp_t')}</h2><p class="muted" style="margin-top:8px">${t('cmp_e')}</p></section>`;
+  const a = sum(sv), b = sum(pl), m = Math.max(a, b), seg = (v, max, c, k) => v ? `<i class="${c}" style="width:${v / max * 100}%" data-tip="${esc(k + ': ' + rp(v))}"></i>` : '';
+  const rows = TRIG.map(k => ({ k, r: sum(sv.filter(i => i.trigger === k)), p: sum(pl.filter(i => i.trigger === k)) })).filter(x => x.r + x.p).sort((x, y) => y.r + y.p - x.r - x.p);
+  const mx = rows[0].r + rows[0].p, top = [...rows].filter(x => x.k !== 'need' && x.r).sort((x, y) => y.r - x.r)[0];
+  const row = (h, v, body, thin) => `<div><div class="bar-h"><span>${h}</span><span>${v}</span></div><div class="track ${thin}">${body}</div></div>`;
+  return `<div class="cols half"><section class="card"><h2>${t('cmp_t')}</h2><div class="bars">${row(`<i class="key s1"></i>${t('k_saved')}`, rp(a), seg(a, m, 's1', t('k_saved')), '')}${row(`<i class="key s2"></i>${t('k_plan')}`, rp(b), seg(b, m, 's2', t('k_plan')), '')}</div><p class="pct"><b>${Math.round(a / (a + b) * 100)}%</b><span>${t('pct')}</span></p></section>
+  <section class="card"><h2>${t('trg_t')}</h2><p class="muted small" style="margin:4px 0 10px">${top ? t('trg_top', { x: t('tr_' + top.k), p: rp(top.r) }) : t('trg_p')}</p><div class="legend"><span><i class="key s1"></i>${t('k_s')}</span><span><i class="key s2"></i>${t('k_p')}</span></div><div class="bars" style="gap:14px;margin-top:14px">${rows.map(x => row(ic(x.k) + t('tr_' + x.k), rp(x.r + x.p), seg(x.r, mx, 's1', t('tr_' + x.k) + ', ' + t('k_s')) + seg(x.p, mx, 's2', t('tr_' + x.k) + ', ' + t('k_p')), 'thin')).join('')}</div></section></div>`;
+}
+const langSw = p => `<div class="lang" role="group" aria-label="${t('lang_label')}">${['id', 'en'].map(l => `<button type="button" data-act="lang" data-l="${l}" id="${p}-${l}" aria-pressed="${S.settings.lang === l}" aria-label="${l === 'id' ? 'Bahasa Indonesia' : 'English'}">${l.toUpperCase()}</button>`).join('')}</div>`;
+
+function renderChrome() {
+  const r = ui.route, cur = k => k === r ? 'aria-current="page"' : '';
+  document.documentElement.lang = S.settings.lang; document.documentElement.dataset.theme = S.settings.theme;
+  document.querySelector('meta[name=theme-color]').content = S.settings.theme === 'dark' ? '#131B28' : '#FFFDF9';
+  document.title = r === 'dashboard' ? t('title') : t('nav_' + r) + ' | CartLock'; $('skip').textContent = t('skip');
+  $('top').innerHTML = `<div class="top-in"><a class="logo" href="#dashboard" aria-label="CartLock">${avatar('deer')}<span>CartLock</span></a><nav class="nav" id="nav" aria-label="${t('nav_main')}">${ROUTES.map(k => `<a href="#${k}" id="n-${k}" ${cur(k)}>${t('nav_' + k)}</a>`).join('')}</nav>${langSw('h')}<button class="add-btn" id="hAdd" data-act="add" aria-label="${t('park_cta')}" title="${t('park_cta')}">${ic('plus')}</button><button class="av-btn" id="hAv" data-act="goto" data-to="settings" aria-label="${t('profile_open', { a: esc(S.profile.alias) })}" title="${esc(S.profile.alias)}">${avatar(S.profile.avatar)}</button></div>`;
+  const open = $('fab').classList.contains('open');
+  $('fab').innerHTML = `<ul class="dial" id="dial">${ROUTES.map((k, n) => `<li style="--n:${n}"><a href="#${k}" ${cur(k)}>${t('dial_' + k)}<span>${ic(k)}</span></a></li>`).join('')}</ul><button class="fab-b" id="fabB" data-act="fab" aria-expanded="${open}" aria-controls="dial" aria-label="${t(open ? 'menu_close' : 'menu_open')}">${avatar('mag')}${ic('x')}</button>`;
+}
+/* Re-render from state, keeping keyboard focus where it was. */
+function render(enter) {
+  const ae = document.activeElement, id = ae && ae.id, pos = id && ae.selectionStart != null && ae.type !== 'range' ? [ae.selectionStart, ae.selectionEnd] : null;
+  renderChrome();
+  $('main').innerHTML = `<div class="view ${enter ? 'enter' : ''}">${V[ui.route]()}</div>`;
+  shownDay = today(); tick();
+  if (id && !enter) { const el = $(id); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (pos && el.setSelectionRange) try { el.setSelectionRange(...pos); } catch {} } }
+}
+const commit = () => { save(); render(); };
+const focusTitle = () => { const h = $('main').querySelector('h1'); if (h) h.focus({ preventScroll: true }); };
+function go(r, focus = true) {
+  if (!ROUTES.includes(r)) r = 'dashboard';
+  setFab(false); ui.route = r; if (r !== 'checkin') { ui.editing = false; ui.draft = null; ui.day = null; }
+  if (location.hash.slice(1) !== r) history.pushState(null, '', '#' + r);
+  render(true); scrollTo({ top: 0, behavior: 'instant' }); if (focus) focusTitle();
+}
+addEventListener('popstate', () => { const r = location.hash.slice(1); if (r === 'main') return; if ((r || 'dashboard') !== ui.route) go(r || 'dashboard'); });
+
+/* =====================================================================
+   5. TIMER
+   ===================================================================== */
+let shownDay = 0;
+function tick() {
+  const c = S.challenge;
+  if (c.status === 'running' && elapsed() >= TOTAL) { c.status = 'done'; c.elapsed = TOTAL; c.since = null; save(); render(); toast(t('finished'), 'check'); if (ui.route === 'dashboard') confetti(); return; }
+  if (c.status === 'running' && today() !== shownDay) { render(); return; }
+  const e = elapsed(), p = parts(TOTAL - e);
+  document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t, v = k === 'd' ? String(p.d) : String(p[k]).padStart(2, '0'); if (el.textContent !== v) el.textContent = v; });
+  document.querySelectorAll('[data-seg]').forEach(el => { const f = Math.min(1, Math.max(0, e / DAY - +el.dataset.seg)) * 100; el.style.strokeDasharray = `${f} 200`; el.style.opacity = f ? 1 : 0; });
+  if (c.status === 'running') { const lt = leftText(); document.querySelectorAll('[data-left]').forEach(el => { const s = t('b_left', { t: lt }); if (el.textContent !== s) el.textContent = s; }); const rv = $('rvLeft'); if (rv) rv.textContent = t('rv_lock_b', { t: lt }); }
+}
+
+/* =====================================================================
+   6. FEEDBACK: toast, confirm, confetti, tooltip
+   ===================================================================== */
+function toast(msg, icon = 'check') { const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = ic(icon) + `<span>${esc(msg)}</span>`; const b = $('toasts'); while (b.children.length > 1) b.firstChild.remove(); b.append(d); setTimeout(() => d.remove(), 4200); }
+let onYes = null;
+function ask(title, body, yes, fn, danger = true) {
+  onYes = fn; $('confirm').innerHTML = `<div class="dlg"><h2 id="cfT" style="overflow-wrap:anywhere">${title}</h2><p class="muted">${body}</p><div class="dlg-f"><button class="btn q" data-act="cfNo" autofocus>${t('cancel')}</button><button class="btn ${danger ? 'd' : 'y'}" data-act="cfYes" id="cfYes">${yes}</button></div></div>`; $('confirm').showModal();
+}
+let cfRaf = 0;
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('confetti'), x = cv.getContext('2d'), k = Math.min(2, devicePixelRatio || 1), W = cv.width = innerWidth * k, H = cv.height = innerHeight * k, col = ['#F5C242', '#F28C4B', '#7CB37B', '#4A90D9', '#10B981'];
+  const ps = Array.from({ length: 110 }, (_, i) => { const l = i % 2, a = (l ? -62 : -118) + (Math.random() - .5) * 46, v = (13 + Math.random() * 13) * k * Math.min(1.25, innerHeight / 700); return { x: l ? 0 : W, y: H * .82, vx: Math.cos(a * Math.PI / 180) * v, vy: Math.sin(a * Math.PI / 180) * v, r: Math.random() * 6, vr: (Math.random() - .5) * .3, s: (6 + Math.random() * 6) * k, c: col[i % 5] }; });
+  cancelAnimationFrame(cfRaf); const t0 = performance.now(); let last = t0;
+  (function f(n) { const dt = Math.min(3, Math.max(0, (n - last) / 16.7)), age = n - t0; last = n; x.clearRect(0, 0, W, H); if (age > 2400) return; x.globalAlpha = Math.max(0, Math.min(1, (2400 - age) / 600));
+    for (const p of ps) { p.vy += .42 * k * dt; p.vx *= .988 ** dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .62); x.restore(); } cfRaf = requestAnimationFrame(f); })(t0);
+}
+function tipAt(el) { const tp = $('tip'); if (!el) { tp.classList.remove('on'); return; } tp.textContent = el.dataset.tip; const r = el.getBoundingClientRect(), w = tp.offsetWidth; tp.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; tp.style.top = r.top - tp.offsetHeight - 8 + 'px'; tp.classList.add('on'); }
+addEventListener('pointerover', e => tipAt(e.target.closest && e.target.closest('[data-tip]')));
+addEventListener('scroll', () => { tipAt(null); $('top').classList.toggle('stuck', scrollY > 6); }, { passive: true });
+
+/* =====================================================================
+   7. ITEM FORM
+   ===================================================================== */
+function openItem(id) {
+  setFab(false);
+  const i = id && S.items.find(x => x.id === id), f = i || { platform: 'shopee', trigger: 'flash', price: 0, link: '' };
+  $('itemDlg').innerHTML = `<form class="dlg" id="itemForm" novalidate data-id="${i ? i.id : ''}"><div class="dlg-h"><h2 id="dlgT">${t(i ? 'edit_t' : 'add_t')}</h2><button type="button" class="ico" data-act="closeItem" aria-label="${t('close')}">${ic('x')}</button></div>
+  <div class="f"><label for="fN">${t('f_name')}</label><input class="in" id="fN" maxlength="80" autocomplete="off" value="${i ? esc(nameOf(i)) : ''}" placeholder="${t('f_name_ph')}" aria-describedby="eN"><p class="err" id="eN"></p></div>
+  <div class="two"><div class="f"><label for="fP">${t('f_price')}</label><div class="rp"><span aria-hidden="true">Rp</span><input class="in" id="fP" inputmode="numeric" autocomplete="off" value="${i ? num(i.price) : ''}" placeholder="0" aria-describedby="eP"></div><p class="err" id="eP"></p></div>
+  <div class="f"><label for="fS">${t('f_plat')}</label><select class="in" id="fS">${Object.keys(PLAT).map(p => `<option value="${p}" ${f.platform === p ? 'selected' : ''}>${platName(p)}</option>`).join('')}</select></div></div>
+  <fieldset><legend class="lbl">${t('f_trig')}</legend><div class="chips">${TRIG.map(k => `<label><input type="radio" name="trig" value="${k}" ${f.trigger === k ? 'checked' : ''}><span>${ic(k)}${t('tr_' + k)}</span></label>`).join('')}</div></fieldset>
+  <div class="f"><label for="fT">${t('f_note')}</label><textarea class="in" id="fT" maxlength="300" placeholder="${t('f_note_ph')}">${i ? esc(noteOf(i)) : ''}</textarea></div>
+  <div class="f"><label for="fL">${t('f_link')}</label><input class="in" id="fL" type="url" inputmode="url" maxlength="600" autocomplete="off" value="${esc(f.link)}" placeholder="https://" aria-describedby="eL"><p class="err" id="eL"></p></div>
+  <div class="dlg-f"><button type="button" class="btn q" data-act="closeItem">${t('cancel')}</button><button class="btn y">${ic('parking')}${t(i ? 'save_edit' : 'save_park')}</button></div></form>`;
+  $('itemDlg').showModal(); $('itemDlg').scrollTop = 0; $('fN').focus();
+}
+function submitItem(form) {
+  const name = $('fN').value.trim(), price = +$('fP').value.replace(/\D/g, ''), link = safeUrl($('fL').value), note = $('fT').value.trim(); let bad = null;
+  const chk = (ok, f, e, k) => { $(e).textContent = ok ? '' : t(k); $(f).setAttribute('aria-invalid', !ok); if (!ok && !bad) bad = $(f); };
+  chk(name, 'fN', 'eN', 'e_name'); chk(price > 0, 'fP', 'eP', 'e_price'); chk(link !== null, 'fL', 'eL', 'e_link');
+  if (bad) { bad.focus(); return; }
+  const data = { name, price, link, note, platform: $('fS').value, trigger: form.querySelector('[name=trig]:checked').value }, i = S.items.find(x => x.id === form.dataset.id);
+  if (form.dataset.id && !i) { $('itemDlg').close(); return; }
+  if (i) { /* keep sample text translatable unless the user changed it */
+    if (i.sampleKey && name === nameOf(i)) data.name = ''; else i.sampleKey = '';
+    if (i.sampleNote && note === noteOf(i)) data.note = ''; else i.sampleNote = '';
+    Object.assign(i, data);
+  } else S.items.push({ id: uid(), sampleKey: '', sampleNote: '', ...data, status: 'locked', round: S.challenge.round + (S.challenge.status === 'done' ? 1 : 0), createdAt: Date.now(), decidedAt: null, bought: false, demo: false });
+  $('itemDlg').close(); commit(); toast(i ? t('edited_ok') : t('parked_ok', { x: name }), 'parking');
+}
+function fmtPrice(el) { const right = el.value.slice(el.selectionStart).replace(/\D/g, '').length, d = el.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 12); el.value = d ? num(+d) : ''; let p = el.value.length, k = right; while (p > 0 && k > 0) { if (/\d/.test(el.value[p - 1])) k--; p--; } el.setSelectionRange(p, p); }
+
+/* =====================================================================
+   8. ACTIONS
+   ===================================================================== */
+function setFab(on) { const f = $('fab'), b = $('fabB'); f.classList.toggle('open', on); $('scrim').classList.toggle('on', on); if (b) { b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', t(on ? 'menu_close' : 'menu_open')); } }
+function setDemo(on) {
+  if (on && !S.demo) { S.demo = { challenge: { ...S.challenge } }; S.challenge = { round: S.challenge.round, status: 'done', elapsed: TOTAL, since: null }; }
+  else if (!on && S.demo) { S.challenge = S.demo.challenge; S.demo = null;
+    S.items.forEach(i => { if (i.demo) Object.assign(i, { status: 'locked', decidedAt: null, bought: false, demo: false }); if (i.round > S.challenge.round) i.round = S.challenge.round + (S.challenge.status === 'done' ? 1 : 0); });
+    ui.day = null; ui.draft = null; }
+}
+function decide(id, status) {
+  const i = S.items.find(x => x.id === id); if (!i || !isReady(i)) return;
+  Object.assign(i, { status, decidedAt: Date.now(), demo: !!S.demo && i.round === S.challenge.round }); save(); render();
+  if (status === 'released') { confetti(); toast(t('released', { p: rp(i.price) }), 'vault'); } else toast(t('planned', { x: nameOf(i) }), 'need');
+  if (!$('dRel')) focusTitle();
+}
+function wipe(keep) { const n = blank(); n.settings = S.settings; if (keep) n.profile = S.profile; return n; }
+const A = {
+  add: () => openItem(), edit: b => openItem(b.dataset.id), closeItem: () => $('itemDlg').close(),
+  goto: b => go(b.dataset.to), fab: () => setFab(!$('fab').classList.contains('open')),
+  start() { const c = S.challenge, again = c.status === 'done';
+    if (S.demo) { S.demo = null; S.items.forEach(i => i.demo = false); }
+    S.challenge = { round: c.round + (again ? 1 : 0), status: 'running', elapsed: 0, since: Date.now() }; S.checkins = {}; ui.day = ui.draft = null; commit(); toast(t('started'), 'parking'); if (!document.activeElement || document.activeElement === document.body) focusTitle(); },
+  pause() { const c = S.challenge; c.elapsed = elapsed(); c.status = 'paused'; c.since = null; commit(); },
+  resume() { const c = S.challenge; c.status = 'running'; c.since = Date.now(); commit(); },
+  reset: () => ask(t('c_reset_t'), t('c_reset_b'), t('c_reset_go'), () => { setDemo(false); S.challenge = { round: S.challenge.round, status: 'idle', elapsed: 0, since: null }; S.checkins = {}; ui.day = ui.draft = null; commit(); toast(t('reset_ok'), 'reset'); }),
+  day(b) { const d = +b.dataset.d; ui.editing = false; if (ui.route !== 'checkin') { go('checkin', false); ui.day = d; render(); focusTitle(); } else { ui.day = d; render(); } },
+  ciEdit() { ui.editing = true; ui.draft = null; render(); $('ciSave').focus({ preventScroll: true }); }, ciCancel() { ui.editing = false; ui.draft = null; render(); $('ciEdit').focus({ preventScroll: true }); },
+  release: b => decide(b.dataset.id, 'released'), plan: b => decide(b.dataset.id, 'planned'),
+  undo(b) { const i = S.items.find(x => x.id === b.dataset.id); Object.assign(i, { status: 'locked', decidedAt: null, bought: false, demo: false }); commit(); toast(t('undone', { x: nameOf(i) }), 'undo'); focusTitle(); },
+  bought(b) { const i = S.items.find(x => x.id === b.dataset.id); i.bought = !i.bought; commit(); },
+  del(b) { const i = S.items.find(x => x.id === b.dataset.id); ask(t('del_t', { x: esc(nameOf(i)) }), t('del_b'), t('del'), () => { const n = nameOf(i); S.items = S.items.filter(x => x.id !== i.id); commit(); toast(t('deleted', { x: n }), 'trash'); focusTitle(); }); },
+  lang(b) { S.settings.lang = b.dataset.l; commit(); },
+  demoOn() { setDemo(true); commit(); toast(t('demo_on_ok'), 'ff'); focusTitle(); }, demoOff() { setDemo(false); commit(); toast(t('demo_off_ok'), 'reset'); focusTitle(); },
+  fresh: () => ask(t('sample_ct'), t('sample_cb'), t('sample_clear'), () => { const mine = S.items.filter(i => !i.sampleKey).map(i => ({ ...i, demo: false, round: 1 })); S = wipe(true); S.items = mine; commit(); toast(t('sample_done')); focusTitle(); }, false),
+  loadDemo: () => ask(t('c_load_t'), t('c_load_b'), t('s_load_go'), () => { S = sampleState(S); save(); go('dashboard'); toast(t('load_ok')); }, false),
+  clear: () => ask(t('c_clear_t'), t('c_clear_b'), t('c_clear_go'), () => { S = wipe(false); save(); go('dashboard'); toast(t('clear_ok'), 'trash'); }),
+  export() { const d = new Date(), z = n => String(n).padStart(2, '0'), u = URL.createObjectURL(new Blob([JSON.stringify({ ...S, exportedAt: d.toISOString() }, null, 2)], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = `cartlock-backup-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1e3); toast(t('exp_ok'), 'down'); },
+  import: () => $('file').click(), tour: () => startTour(),
+  cfNo: () => $('confirm').close(), cfYes() { const f = onYes; onYes = null; $('confirm').close(); if (f) f(); },
+  tSkip: () => endTour(), tBack: () => tourStep(tour - 1), tNext: () => tour === 3 ? endTour() : tourStep(tour + 1)
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b) { A[b.dataset.act](b); return; }
+  const a = e.target.closest('a[href^="#"]');
+  if (a) { e.preventDefault(); const h = a.getAttribute('href').slice(1); if (h === 'main') $('main').focus(); else go(h); return; }
+  if (e.target === $('scrim')) setFab(false);
+  if (e.target === $('confirm')) $('confirm').close();
+});
+document.addEventListener('change', e => { const k = e.target.dataset.chg;
+  if (k === 'theme') { S.settings.theme = e.target.checked ? 'dark' : 'light'; commit(); }
+  if (k === 'avatar') { S.profile.avatar = e.target.value; commit(); }
+  if (k === 'demo') { setDemo(e.target.checked); commit(); toast(t(S.demo ? 'demo_on_ok' : 'demo_off_ok'), S.demo ? 'ff' : 'reset'); }
+  if (e.target.id === 'alias') { S.profile.alias = e.target.value.trim() || ALIAS; commit(); }
+  if (e.target.name === 'av') { ui.draft.avoided = e.target.value === '1'; $('ciErr').textContent = ''; }
+});
+document.addEventListener('input', e => { const el = e.target;
+  if (el.id === 'fP') fmtPrice(el);
+  if (el.id === 'alias') { S.profile.alias = el.value.trim() || ALIAS; save(); }
+  if (el.id === 'ciNote') ui.draft.note = el.value;
+  if (el.id === 'lvl') { const s = el.value + ': ' + t('l' + el.value); ui.draft.level = +el.value; $('lvlO').textContent = s; el.setAttribute('aria-valuetext', s); }
+  if (el.getAttribute('aria-invalid') === 'true') { el.setAttribute('aria-invalid', 'false'); const er = $(el.getAttribute('aria-describedby')); if (er) er.textContent = ''; }
+});
+document.addEventListener('submit', e => { e.preventDefault();
+  if (e.target.id === 'itemForm') submitItem(e.target);
+  if (e.target.id === 'ciForm') { const f = ui.draft; if (f.avoided === null) { $('ciErr').textContent = t('ci_need'); $('ciY').focus(); return; }
+    const old = S.checkins[f.d]; S.checkins[f.d] = { avoided: f.avoided, level: f.level, note: f.note.trim(), sampleNote: old && old.sampleNote && f.note === t(old.sampleNote) ? old.sampleNote : '', at: old ? old.at : Date.now() };
+    ui.editing = false; ui.draft = null; commit(); toast(t('ci_saved', { n: f.d })); $('ciEdit').focus({ preventScroll: true }); }
+});
+$('file').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; let r;
+  try { r = JSON.parse(await f.text()); if (!r || r.app !== 'cartlock' || !Number.isInteger(r.schemaVersion) || r.schemaVersion < 1 || !Array.isArray(r.items)) throw 0; } catch { toast(t('imp_bad'), 'x'); return; }
+  if (r.schemaVersion > SCHEMA) { toast(t('imp_new'), 'x'); return; }
+  const n = normalize(r); ask(t('c_imp_t'), t('c_imp_b', { n: n.items.length }), t('c_imp_go'), () => { S = n; S.settings.tourDone = true; save(); go('dashboard'); toast(t('imp_ok')); }, false); });
+addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { S = normalize(JSON.parse(e.newValue)); render(); } catch {} } });
+
+/* =====================================================================
+   9. MINI-TOUR
+   ===================================================================== */
+let tour = -1;
+const BG = ['top', 'main', 'fab'];
+const TSTEP = () => { const mob = innerWidth < 768; return [['ring', 't1', 't1b', 'deer'], ['parkCta', 't2', 't2b', 'lock'], mob ? ['fabB', 't3', 't3b', 'mag'] : ['nav', 't3', 't3d', 'mag'], ['savedCard', 't4', 't4b', 'glass']]; };
+function startTour() { go('dashboard', false); BG.forEach(i => $(i).inert = true); document.documentElement.classList.add('lock'); $('tour').hidden = false; $('tour').innerHTML = '<div class="spot" id="spot"></div><div class="tcard" id="tcard" role="dialog" aria-modal="true" aria-labelledby="tT" aria-describedby="tB" tabindex="-1"></div>'; tourStep(0); }
+function tourStep(n) { if (n < 0 || n > 3) return; tour = n; const [, a, b, av] = TSTEP()[n];
+  $('tcard').innerHTML = `<div class="hd">${avatar(av)}<div><p class="small muted" style="font-weight:700">${t('tour_n', { i: n + 1 })}</p><h2 id="tT">${t(a)}</h2></div></div><p id="tB">${t(b)}</p><div class="ft">${n < 3 ? `<button class="lnk sp" data-act="tSkip">${t('skip_t')}</button>` : '<span class="sp"></span>'}${n ? `<button class="btn q" data-act="tBack">${t('back')}</button>` : ''}<button class="btn y" data-act="tNext">${t(n === 3 ? 'finish' : 'next')}</button></div>`;
+  placeTour(true); $('tcard').focus({ preventScroll: true }); }
+function placeTour(scroll) { if (tour < 0) return; const el = $(TSTEP()[tour][0]), c = $('tcard'); if (!el) return; const fixed = tour === 2, pad = tour === 2 ? 6 : 10;
+  if (scroll && !fixed) scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 96), behavior: 'instant' });
+  const r = el.getBoundingClientRect(), s = $('spot').style; s.left = r.left - pad + 'px'; s.top = r.top - pad + 'px'; s.width = r.width + pad * 2 + 'px'; s.height = r.height + pad * 2 + 'px'; s.borderRadius = ['ring', 'fabB'].includes(el.id) ? '50%' : el.id === 'parkCta' ? '999px' : '24px';
+  const h = c.offsetHeight, w = c.offsetWidth, g = 24; let top = r.bottom + g; if (top + h > innerHeight - 12) top = r.top - h - g; if (top < 12) top = innerHeight - h - 12;
+  c.style.top = top + 'px'; c.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px'; }
+function endTour() { tour = -1; $('tour').hidden = true; $('tour').innerHTML = ''; BG.forEach(i => $(i).inert = false); document.documentElement.classList.remove('lock'); S.settings.tourDone = true; save(); scrollTo({ top: 0, behavior: 'instant' }); focusTitle(); }
+addEventListener('resize', () => { if (tour >= 0) tourStep(tour); });
+document.addEventListener('keydown', e => {
+  if (tour >= 0) { if (e.key === 'Escape') endTour(); else if (e.key === 'ArrowRight' && tour < 3) tourStep(tour + 1); else if (e.key === 'ArrowLeft') tourStep(tour - 1);
+    else if (e.key === 'Tab') { const b = [...$('tcard').querySelectorAll('button')], i = b.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === b.length - 1) { e.preventDefault(); b[e.shiftKey ? b.length - 1 : 0].focus(); } } return; }
+  if (e.key === 'Escape' && $('fab').classList.contains('open')) { setFab(false); $('fabB').focus(); } });
+
+/* =====================================================================
+   10. START
+   ===================================================================== */
+S = load(); save();
+ui.route = ROUTES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dashboard';
+render(true);
+setInterval(tick, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+if (!S.settings.tourDone) { const s = () => startTour(); document.fonts && document.fonts.ready ? document.fonts.ready.then(s, s) : s(); }
+</script>
+</body>
+</html>
