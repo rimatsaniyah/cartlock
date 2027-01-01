@@ -19,6 +19,7 @@ Live site (once GitHub Pages is on): https://rimatsaniyah.github.io/cartlock/
 - Parking Lot with add, edit and delete; items stay locked until the timer ends
 - Daily check-ins with a Detective Streak
 - Money Saved calculator, saved vs. planned comparison, and a breakdown by impulse trigger
+- After-decision review: lucky or regretful about items you skipped, satisfied or sad about items you bought, with a summary
 - Bahasa Indonesia and English, switchable at any time
 - Five Detective Fox avatars, light and dark themes, and a 4-step mini-tour
 - JSON export and import for backups
