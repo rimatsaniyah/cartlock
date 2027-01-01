@@ -134,7 +134,7 @@ To use CartLock like an app, open it in your phone's browser and choose **Add to
 
 ## Data and privacy
 
-Your data stays in your browser, in `localStorage` under the key `cartlock:v1`. CartLock has no accounts, analytics or server, and its only outside request is to Google Fonts.
+Your data stays in your browser, in `localStorage` under the key `cartlock:v1`. CartLock has no accounts, analytics or server of its own, and its code makes only one outside request, to Google Fonts. On cartlock.netlify.app, the host (Netlify) also adds a small script of its own to the page.
 
 That also means:
 
