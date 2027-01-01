@@ -498,14 +498,15 @@ const TR = {
   undo:['Putuskan ulang','Decide again'], undo_x:['Putuskan ulang {x}','Decide again on {x}'], undone:['{x} kembali ke antrean evaluasi.','{x} is back in the review queue.'], mark_b:['Tandai dibeli','Mark bought'], bought:['Sudah dibeli','Bought'],
   fl_t:['Perasaan setelah memutuskan','How you feel afterwards'], fl_p:['Beri jarak beberapa hari, lalu jujur: keputusanmu bikin lega atau kepikiran?','Give it a few days, then be honest: does your decision sit well with you?'],
   fl_go:['Beri review','Add review'], fl_go_x:['Beri review perasaan untuk {x}','Review how you feel about {x}'], fl_edit_x:['{f}. Ubah review untuk {x}','{f}. Edit review for {x}'], fl_next:['Review berikutnya ({n})','Next review ({n})'], fl_all:['Semua sudah direview','All reviewed'],
-  fl_q_r:['Kamu tidak jadi membeli ini. Bagaimana rasanya sekarang?','You didn\'t buy this. How do you feel now?'], fl_q_b:['Kamu sudah membeli ini. Bagaimana rasanya sekarang?','You bought this. How do you feel now?'],
+  fl_q_r:['Kamu tidak jadi membeli ini. Bagaimana rasanya sekarang?','You didn\'t buy this. How do you feel now?'], fl_q_p:['Sudah membeli ini? Bagaimana rasanya?','Bought this already? How do you feel?'], fl_marks:['Menyimpan review juga menandai barang ini sudah dibeli.','Saving a review also marks this item as bought.'], fl_ok_b:['Review disimpan dan barang ditandai dibeli.','Review saved and item marked as bought.'],
+  fl_q_b:['Kamu sudah membeli ini. Bagaimana rasanya sekarang?','You bought this. How do you feel now?'],
   fl_r_good:['Merasa beruntung','Feeling lucky'], fl_r_mid:['Biasa saja','Neutral'], fl_r_bad:['Menyesal','Regretful'],
   fl_b_good:['Puas','Satisfied'], fl_b_mid:['Biasa saja','Neutral'], fl_b_bad:['Sedih','Sad'],
   fl_note:['Kenapa begitu? (opsional)','Why is that? (optional)'], fl_note_ph:['Misalnya: ternyata jarang dipakai','For example: I hardly ever use it'], fl_need:['Pilih perasaanmu dulu.','Choose how you feel first.'],
   fl_save:['Simpan Review','Save Review'], fl_del:['Hapus review','Remove review'], fl_ok:['Review disimpan.','Review saved.'], fl_deleted:['Review dihapus.','Review removed.'],
   fl_h_r:['Tidak jadi beli','Didn\'t buy'], fl_h_b:['Dibeli','Bought'],
   fl_s_r:['{a} dari {n} review merasa beruntung tidak membeli.','{a} of {n} reviews feel lucky they didn\'t buy.'], fl_s_b:['{a} dari {n} review puas dengan pembeliannya.','{a} of {n} reviews are satisfied with the purchase.'],
-  fl_e_r:['Belum ada review untuk barang yang dilepas.','No reviews for released items yet.'], fl_e_b:['Tandai barang sebagai dibeli, lalu beri review setelah dipakai.','Mark an item as bought, then review it once you\'ve used it.'],
+  fl_e_r:['Belum ada review untuk barang yang dilepas.','No reviews for released items yet.'], fl_e_b:['Beri review pada barang di Daftar Beli Terencana setelah kamu membelinya.','Review items in your Planned Buy List once you\'ve bought them.'],
   bought_ok:['Dicatat sebagai dibeli. Beri review setelah kamu memakainya.','Marked as bought. Add a review once you\'ve used it.'],
   s_h:['Setelan & Profil','Settings & Profile'],
   s_prof:['Profil detektif','Detective profile'], s_alias:['Nama alias detektif','Detective alias'], s_av:['Pilih avatar rubah','Choose a fox avatar'],
@@ -737,8 +738,8 @@ const locked = () => S.items.filter(i => i.status === 'locked' && !isReady(i)).s
 const sum = a => a.reduce((n, i) => n + i.price, 0);
 const nameOf = i => i.sampleKey ? t(i.sampleKey) : i.name;
 const feelNoteOf = i => i.sampleFeel ? t(i.sampleFeel) : i.feelNote;
-/* Released items can be reviewed at once; planned ones only after they are bought. */
-const canFeel = i => i.status === 'released' || (i.status === 'planned' && i.bought);
+/* Every decided item offers a review. Saving one for a planned item also marks it as bought, so only settled items count in the summary. */
+const canFeel = i => i.status !== 'locked', settled = i => i.status === 'released' || (i.status === 'planned' && i.bought);
 const feelKey = (i, f = i.feel) => t(`fl_${i.status === 'released' ? 'r' : 'b'}_${f}`);
 const noteOf = i => i.sampleNote ? t(i.sampleNote) : i.note;
 /* Consecutive logged days up to today; today not being logged yet doesn't break the streak. */
@@ -852,11 +853,11 @@ function itemCard(i) { const r = isReady(i), x = esc(nameOf(i));
   return `<li><article class="card item"><div class="hd"><span class="badge ${r ? 'ok' : ''}">${ic(r ? 'check' : 'parking')}<span ${!r && i.round === S.challenge.round && S.challenge.status === 'running' ? 'data-left' : ''}>${lockText(i)}</span></span>${r ? '' : `<div><button class="ico" data-act="edit" data-id="${i.id}" id="e-${i.id}" aria-label="${t('edit_x', { x })}" title="${t('edit')}">${ic('edit')}</button><button class="ico" data-act="del" data-id="${i.id}" id="x-${i.id}" aria-label="${t('del_x', { x })}" title="${t('del')}">${ic('trash')}</button></div>`}</div><h3>${x}</h3><p class="price">${rp(i.price)}</p>${tags(i)}${noteLink(i)}</article></li>`; }
 function decided(i) { const r = i.status === 'released', x = esc(nameOf(i)), bl = t(i.bought ? 'bought' : 'mark_b');
   return `<li class="${i.bought ? 'bought' : ''}"><span class="dot ${r ? 'g1' : 'o1'}">${ic(r ? 'vault' : 'need')}</span><div class="g"><b>${x}</b><span class="muted small">${t('tr_' + i.trigger)}, ${fdate(i.decidedAt)}</span></div><span class="pr">${rp(i.price)}</span>${canFeel(i) ? `<div class="fl">${feelChip(i, x)}</div>` : ''}<div class="acts">${r ? '<span></span>' : `<button class="btn q sm" style="padding-inline:12px" data-act="bought" data-id="${i.id}" id="b-${i.id}" aria-pressed="${i.bought}" aria-label="${bl}: ${x}">${i.bought ? ic('check') : ''}${bl}</button>`}<span style="display:flex"><button class="ico" data-act="undo" data-id="${i.id}" id="u-${i.id}" aria-label="${t('undo_x', { x })}" title="${t('undo')}">${ic('undo')}</button><button class="ico" data-act="del" data-id="${i.id}" id="x-${i.id}" aria-label="${t('del_x', { x })}" title="${t('del')}">${ic('trash')}</button></span></div></li>`; }
-function feelChip(i, x) { const n = feelNoteOf(i);
+function feelChip(i, x) { const n = feelNoteOf(i); if (!settled(i)) i = { ...i, feel: '' };
   return `<button type="button" class="mood ${i.feel || 'none'}" data-act="feel" data-id="${i.id}" id="f-${i.id}" aria-label="${i.feel ? t('fl_edit_x', { f: feelKey(i), x }) : t('fl_go_x', { x })}">${i.feel ? face(i.feel) + feelKey(i) : ic('plus') + t('fl_go')}</button>${i.feel && n ? `<span class="muted small mn">${esc(n)}</span>` : ''}`; }
-const toFeel = () => S.items.filter(i => canFeel(i) && !i.feel).sort((a, b) => a.decidedAt - b.decidedAt);
+const toFeel = () => S.items.filter(i => settled(i) && !i.feel).sort((a, b) => a.decidedAt - b.decidedAt);
 function moods() {
-  const el = S.items.filter(canFeel); if (!el.length) return '';
+  const el = S.items.filter(settled); if (!el.length) return '';
   const todo = toFeel().length, panel = (k, list) => { const n = list.length, c = f => list.filter(i => i.feel === f).length;
     return `<div class="mp"><h3>${t('fl_h_' + k)}</h3><ul>${FEEL.map(f => `<li class="${c(f) ? '' : 'zero'}">${face(f)}<b>${c(f)}</b><span>${t(`fl_${k}_${f}`)}</span></li>`).join('')}</ul><p class="small muted">${n ? t('fl_s_' + k, { a: c('good'), n }) : t('fl_e_' + k)}</p></div>`; };
   const done = el.filter(i => i.feel);
@@ -865,16 +866,17 @@ function moods() {
 function openFeel(id) {
   const i = S.items.find(x => x.id === id); if (!i || !canFeel(i)) return;
   $('feelDlg').innerHTML = `<form class="dlg" id="feelForm" novalidate data-id="${i.id}"><div class="dlg-h"><h2 id="flT" style="overflow-wrap:anywhere">${esc(nameOf(i))}</h2><button type="button" class="ico" data-act="closeFeel" aria-label="${t('close')}">${ic('x')}</button></div>
-  <fieldset><legend class="lbl">${t(i.status === 'released' ? 'fl_q_r' : 'fl_q_b')}</legend><div class="faces">${FEEL.map(f => `<label><input type="radio" name="feel" value="${f}" id="fl-${f}" ${i.feel === f ? 'checked' : ''}><span>${face(f)}${feelKey(i, f)}</span></label>`).join('')}</div><p class="err" id="flErr" role="alert"></p></fieldset>
-  <div class="f"><label for="flN">${t('fl_note')}</label><textarea class="in" id="flN" maxlength="300" placeholder="${t('fl_note_ph')}">${esc(feelNoteOf(i))}</textarea></div>
-  <div class="dlg-f">${i.feel ? btn('feelDel', 'q', 'trash', t('fl_del'), `data-id="${i.id}"`) : btn('closeFeel', 'q', '', t('cancel'))}<button class="btn y">${ic('check')}${t('fl_save')}</button></div></form>`;
+  <fieldset><legend class="lbl">${t(i.status === 'released' ? 'fl_q_r' : i.bought ? 'fl_q_b' : 'fl_q_p')}</legend><div class="faces">${FEEL.map(f => `<label><input type="radio" name="feel" value="${f}" id="fl-${f}" ${i.feel === f ? 'checked' : ''}><span>${face(f)}${feelKey(i, f)}</span></label>`).join('')}</div><p class="err" id="flErr" role="alert"></p></fieldset>
+  <div class="f"><label for="flN">${t('fl_note')}</label><textarea class="in" id="flN" maxlength="300" placeholder="${t('fl_note_ph')}">${esc(feelNoteOf(i))}</textarea></div>${settled(i) ? '' : `<p class="muted small">${t('fl_marks')}</p>`}
+  <div class="dlg-f">${i.feel && settled(i) ? btn('feelDel', 'q', 'trash', t('fl_del'), `data-id="${i.id}"`) : btn('closeFeel', 'q', '', t('cancel'))}<button class="btn y">${ic('check')}${t('fl_save')}</button></div></form>`;
   $('feelDlg').showModal(); ($('feelForm').querySelector('[name=feel]:checked') || $('fl-good')).focus();
 }
 function submitFeel(form) {
   const i = S.items.find(x => x.id === form.dataset.id), c = form.querySelector('[name=feel]:checked'); if (!i) { $('feelDlg').close(); return; }
   if (!c) { $('flErr').textContent = t('fl_need'); $('fl-good').focus(); return; }
-  const note = $('flN').value.trim(), same = i.sampleFeel && note === feelNoteOf(i);
-  Object.assign(i, { feel: c.value, feelNote: same ? '' : note, sampleFeel: same ? i.sampleFeel : '' }); $('feelDlg').close(); commit(); toast(t('fl_ok'));
+  const note = $('flN').value.trim(), same = i.sampleFeel && note === feelNoteOf(i), marks = !settled(i);
+  Object.assign(i, { feel: c.value, feelNote: same ? '' : note, sampleFeel: same ? i.sampleFeel : '' }); if (marks) i.bought = true;
+  $('feelDlg').close(); commit(); toast(t(marks ? 'fl_ok_b' : 'fl_ok'));
 }
 function charts(sv, pl) {
   if (!sv.length && !pl.length) return `<section class="card"><h2>${t('cmp_t')}</h2><p class="muted" style="margin-top:8px">${t('cmp_e')}</p></section>`;
