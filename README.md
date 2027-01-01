@@ -53,4 +53,6 @@ Everything is stored in your browser's `localStorage` under `cartlock:v1`, with 
 
 ## Tech
 
-One `index.html` with HTML, CSS and vanilla JavaScript. All illustrations are inline SVG.
+The whole app is one `index.html` with HTML, CSS and vanilla JavaScript. All illustrations are inline SVG.
+
+`icons/` and `manifest.webmanifest` only supply the Detective Fox icon used when CartLock is added to a phone's home screen. The app still works without them.
